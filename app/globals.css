@@ -4,14 +4,21 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ========================================
+   TAILWIND v4 THEME CONFIGURATION
+   Maps Tabler tokens to Tailwind utilities
+   ======================================== */
 @theme inline {
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --radius-2xl: calc(var(--radius) + 8px);
-    --radius-3xl: calc(var(--radius) + 12px);
-    --radius-4xl: calc(var(--radius) + 16px);
+    /* Radius scale (from Tabler) */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-3xl: 20px;
+    --radius-4xl: 24px;
+
+    /* Color utilities mapped to shadcn aliases */
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -27,14 +34,19 @@
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
     --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
+
+    /* Chart colors */
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
+
+    /* Sidebar colors */
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -45,80 +57,246 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ========================================
+   LAYER 1: TABLER PRIMITIVES
+   Raw design tokens from Tabler v1.4 source
+   ======================================== */
 :root {
-    --radius: 0.625rem;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    /* Colors: Primary & Status */
+    --tabler-primary: #066fd1;
+    --tabler-secondary: #6b7280;
+    --tabler-success: #2fb344;
+    --tabler-info: #4299e1;
+    --tabler-warning: #f59f00;
+    --tabler-danger: #d63939;
+    --tabler-light: #f9fafb;
+    --tabler-dark: #1f2937;
+    --tabler-muted: #6b7280;
+
+    /* Extended Color Palette */
+    --tabler-blue: #066fd1;
+    --tabler-azure: #4299e1;
+    --tabler-indigo: #4263eb;
+    --tabler-purple: #ae3ec9;
+    --tabler-pink: #d6336c;
+    --tabler-red: #d63939;
+    --tabler-orange: #f76707;
+    --tabler-yellow: #f59f00;
+    --tabler-lime: #74b816;
+    --tabler-green: #2fb344;
+    --tabler-teal: #0ca678;
+    --tabler-cyan: #17a2b8;
+
+    /* Grayscale - Complete 11-shade scale */
+    --tabler-gray-50: #f9fafb;
+    --tabler-gray-100: #f3f4f6;
+    --tabler-gray-200: #e5e7eb;
+    --tabler-gray-300: #d1d5db;
+    --tabler-gray-400: #9ca3af;
+    --tabler-gray-500: #6b7280;
+    --tabler-gray-600: #4b5563;
+    --tabler-gray-700: #374151;
+    --tabler-gray-800: #1f2937;
+    --tabler-gray-900: #111827;
+    --tabler-gray-950: #030712;
+
+    --tabler-white: #ffffff;
+    --tabler-black: #000000;
+
+    /* Typography */
+    --tabler-font-sans: 'Inter Var', Inter, -apple-system, BlinkMacSystemFont, 'San Francisco', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    --tabler-font-monospace: Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --tabler-font-size-base: 0.875rem;
+    --tabler-font-size-xs: 0.75rem;
+    --tabler-font-size-sm: 0.875rem;
+    --tabler-font-size-md: 1rem;
+    --tabler-font-size-lg: 1.25rem;
+    --tabler-font-size-xl: 1.5rem;
+    --tabler-font-size-2xl: 1.75rem;
+    --tabler-font-size-3xl: 2rem;
+
+    --tabler-line-height-base: 1.4285714286;
+    --tabler-line-height-sm: 1.1428571429;
+    --tabler-line-height-lg: 1.7142857143;
+
+    --tabler-font-weight-light: 300;
+    --tabler-font-weight-normal: 400;
+    --tabler-font-weight-medium: 500;
+    --tabler-font-weight-bold: 600;
+    --tabler-font-weight-black: 700;
+
+    /* Spacing scale */
+    --tabler-spacer-0: 0;
+    --tabler-spacer-1: 0.25rem;
+    --tabler-spacer-2: 0.5rem;
+    --tabler-spacer-3: 1rem;
+    --tabler-spacer-4: 1.5rem;
+    --tabler-spacer-5: 2rem;
+    --tabler-spacer-6: 2.5rem;
+    --tabler-spacer-7: 3rem;
+    --tabler-spacer-8: 4rem;
+
+    /* Borders */
+    --tabler-border-width: 1px;
+    --tabler-border-width-wide: 2px;
+    --tabler-border-radius-sm: 4px;
+    --tabler-border-radius: 6px;
+    --tabler-border-radius-md: 6px;
+    --tabler-border-radius-lg: 8px;
+    --tabler-border-radius-pill: 100rem;
+
+    /* Shadows */
+    --tabler-shadow-sm: 0 1px 3px 0 rgba(18, 18, 23, 0.1), 0 1px 2px 0 rgba(18, 18, 23, 0.06);
+    --tabler-shadow: rgba(18, 18, 23, 0.04) 0 2px 4px 0;
+    --tabler-shadow-md: 0 4px 6px -1px rgba(18, 18, 23, 0.1), 0 2px 4px -1px rgba(18, 18, 23, 0.06);
+    --tabler-shadow-lg: 0 10px 15px -3px rgba(18, 18, 23, 0.1), 0 4px 6px -2px rgba(18, 18, 23, 0.05);
+    --tabler-shadow-xl: 0 20px 25px -5px rgba(18, 18, 23, 0.1), 0 10px 10px -5px rgba(18, 18, 23, 0.04);
+    --tabler-shadow-2xl: 0 25px 50px -12px rgba(18, 18, 23, 0.25);
+    --tabler-shadow-border: inset 0 0 0 1px rgba(4, 32, 69, 0.1);
+    --tabler-shadow-input: 0 1px 1px rgba(18, 18, 23, 0.06);
+    --tabler-shadow-card: 0 0 4px rgba(18, 18, 23, 0.04);
 }
 
+/* ========================================
+   LAYER 2: SEMANTIC MEANINGS
+   Intent-based tokens for design system
+   ======================================== */
+:root {
+    /* Surface colors - page backgrounds and elevated surfaces */
+    --surface-page: var(--tabler-gray-50);
+    --surface-card: var(--tabler-white);
+    --surface-input: var(--tabler-white);
+    --surface-hover: var(--tabler-gray-100);
+    --surface-elevated: var(--tabler-white);
+    --surface-secondary: var(--tabler-gray-100);
+
+    /* Interactive states */
+    --interactive-primary: var(--tabler-primary);
+    --interactive-success: var(--tabler-success);
+    --interactive-danger: var(--tabler-danger);
+    --interactive-warning: var(--tabler-warning);
+    --interactive-info: var(--tabler-info);
+
+    /* Text hierarchy */
+    --text-primary: var(--tabler-gray-900);
+    --text-secondary: var(--tabler-gray-500);
+    --text-muted: var(--tabler-gray-400);
+    --text-on-primary: var(--tabler-white);
+    --text-on-success: var(--tabler-white);
+    --text-on-danger: var(--tabler-white);
+    --text-on-warning: var(--tabler-white);
+    --text-on-dark: var(--tabler-white);
+
+    /* Borders and dividers */
+    --border-default: var(--tabler-gray-200);
+    --border-subtle: var(--tabler-gray-100);
+    --border-strong: var(--tabler-gray-300);
+    --border-on-dark: var(--tabler-gray-700);
+}
+
+/* ========================================
+   LAYER 2 DARK MODE: SEMANTIC OVERRIDES
+   Explicit dark mode values from Tabler
+   ======================================== */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    /* Surfaces - dark backgrounds */
+    --surface-page: var(--tabler-gray-950);
+    --surface-card: var(--tabler-gray-900);
+    --surface-input: var(--tabler-gray-800);
+    --surface-hover: var(--tabler-gray-800);
+    --surface-elevated: var(--tabler-gray-900);
+    --surface-secondary: var(--tabler-gray-800);
+
+    /* Text - light text on dark backgrounds */
+    --text-primary: var(--tabler-gray-200);
+    --text-secondary: var(--tabler-gray-400);
+    --text-muted: var(--tabler-gray-500);
+
+    /* Borders - dark mode borders */
+    --border-default: var(--tabler-gray-700);
+    --border-subtle: var(--tabler-gray-800);
+    --border-strong: var(--tabler-gray-600);
 }
 
+/* ========================================
+   LAYER 3: SHADCN ALIASES
+   Compatibility layer for shadcn components
+   ======================================== */
+:root {
+    /* Core shadcn variables - reference Layer 2 semantic tokens */
+    --radius: var(--tabler-border-radius);
+
+    --background: var(--surface-page);
+    --foreground: var(--text-primary);
+
+    --card: var(--surface-card);
+    --card-foreground: var(--text-primary);
+
+    --popover: var(--surface-elevated);
+    --popover-foreground: var(--text-primary);
+
+    --primary: var(--interactive-primary);
+    --primary-foreground: var(--text-on-primary);
+
+    --secondary: var(--surface-secondary);
+    --secondary-foreground: var(--text-primary);
+
+    --muted: var(--surface-secondary);
+    --muted-foreground: var(--text-secondary);
+
+    --accent: var(--surface-hover);
+    --accent-foreground: var(--text-primary);
+
+    --destructive: var(--interactive-danger);
+    --destructive-foreground: var(--text-on-danger);
+
+    --border: var(--border-default);
+    --input: var(--border-default);
+    --ring: var(--interactive-primary);
+
+    /* Chart colors - using Tabler extended palette */
+    --chart-1: var(--tabler-blue);
+    --chart-2: var(--tabler-green);
+    --chart-3: var(--tabler-orange);
+    --chart-4: var(--tabler-purple);
+    --chart-5: var(--tabler-pink);
+
+    /* Sidebar colors */
+    --sidebar: var(--surface-card);
+    --sidebar-foreground: var(--text-primary);
+    --sidebar-primary: var(--interactive-primary);
+    --sidebar-primary-foreground: var(--text-on-primary);
+    --sidebar-accent: var(--surface-hover);
+    --sidebar-accent-foreground: var(--text-primary);
+    --sidebar-border: var(--border-default);
+    --sidebar-ring: var(--interactive-primary);
+}
+
+/* Dark mode shadcn aliases inherit from Layer 2 semantic overrides */
+.dark {
+    /* No explicit overrides needed - Layer 2 dark mode already applied */
+    /* shadcn aliases automatically reference updated semantic tokens */
+}
+
+/* ========================================
+   BASE STYLES
+   Global element defaults using the system
+   ======================================== */
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+
+    body {
+        @apply bg-background text-foreground;
+        font-size: var(--tabler-font-size-base);
+        line-height: var(--tabler-line-height-base);
     }
+
+    h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+    h2 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+    h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+    h4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+    h5 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+    h6 { font-size: 0.625rem; line-height: 1rem; font-weight: 600; }
 }

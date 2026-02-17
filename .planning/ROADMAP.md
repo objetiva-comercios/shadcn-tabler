@@ -29,15 +29,15 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Success Criteria** (what must be TRUE):
   1. Next.js 15 project with App Router, TypeScript, and shadcn/ui installed and working
   2. All Tabler design tokens (colors, typography, spacing, borders, shadows, border-radius) extracted from source and documented
-  3. 3-layer CSS variable system in globals.css maps Tabler primitives → semantic meanings → shadcn aliases
+  3. 3-layer CSS variable system in globals.css maps Tabler primitives -> semantic meanings -> shadcn aliases
   4. Theme switcher successfully toggles between light and dark modes without FOUC or visual glitches
-  5. Developer can reference complete token mapping table showing exact Tabler → shadcn variable mappings
-**Plans**: TBD
+  5. Developer can reference complete token mapping table showing exact Tabler -> shadcn variable mappings
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Next.js 15 scaffold with shadcn/ui, Inter font, and all dependencies
+- [ ] 01-02-PLAN.md — Tabler token extraction and 3-layer CSS variable system with Tailwind v4 @theme
+- [ ] 01-03-PLAN.md — Theme switching (light/dark), demo page, and token mapping documentation
 
 ### Phase 2: Core Component Transformation
 **Goal**: Validate CSS theming layer with the 10 most-used admin components, establishing transformation patterns for remaining work
@@ -143,11 +143,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & CSS Theming | 0/3 | Not started | - |
+| 1. Foundation & CSS Theming | 0/3 | Planned | - |
 | 2. Core Component Transformation | 0/3 | Not started | - |
 | 3. MCP Server Implementation | 0/3 | Not started | - |
 | 4. Claude Code Skill | 0/2 | Not started | - |

@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 4: Claude Code Skill — Plan 01 complete (SKILL.md + references/ directory)
+**Current focus:** Phase 4: Claude Code Skill — COMPLETE (SKILL.md + references/ + CLAUDE.md auto-activation hub)
 
 ## Current Position
 
-Phase: 4 of 7 (Claude Code Skill) — In Progress
-Plan: 1 of 2 in current phase — COMPLETE
-Status: Phase 4 Plan 01 complete. SKILL.md created with YAML frontmatter and MCP-first workflow. 3 references/ files created.
-Last activity: 2026-02-17 — Phase 4 Plan 01 complete (SKILL.md 147 lines, references/token-mapping, transformation-patterns, universal-patterns)
+Phase: 4 of 7 (Claude Code Skill) — COMPLETE
+Plan: 2 of 2 in current phase — COMPLETE
+Status: Phase 4 complete. CLAUDE.md created at project root. Full Claude Code skill package: SKILL.md (147 lines) + 3 references/ files + CLAUDE.md (30 lines) + .mcp.json.
+Last activity: 2026-02-17 — Phase 4 Plan 02 complete (CLAUDE.md auto-activation hub, complete skill package verified)
 
-Progress: [███████░░░] 64%
+Progress: [████████░░] 71%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 5.0 min
-- Total execution time: 0.67 hours
+- Total plans completed: 9
+- Average duration: 4.7 min
+- Total execution time: 0.68 hours
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [███████░░░] 64%
 | 01    | 3     | 27m   | 9m       |
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
-| 04    | 1     | 3m    | 3m       |
+| 04    | 2     | 4m    | 2m       |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (4m), 03-02 (7m), 03-03 (3m), 04-01 (3m)
+- Last 5 plans: 03-02 (7m), 03-03 (3m), 04-01 (3m), 04-02 (1m)
 - Trend: Consistent execution speed
 
 *Updated after each plan completion*
@@ -81,6 +81,9 @@ Recent decisions affecting current work:
 - 04-01: MCP calls declared MANDATORY in SKILL.md with explicit CRITICAL warning — no exceptions for simple components
 - 04-01: Universal fallback for rounded-xl is rounded-md (not rounded-sm) — unknown components default to safer 6px; only confirmed interactive elements get 4px
 - 04-01: Batch mode uses natural language trigger phrases — simpler UX, no CLI flag parsing needed
+- 04-02: CLAUDE.md is a 30-line trigger-and-pointer hub — SKILL.md has the HOW, CLAUDE.md has the WHEN and WHERE
+- 04-02: Auto-activation scoped to components/ui/ directory to avoid over-triggering
+- 04-02: MCP server referenced by name and tool names so Claude knows exactly what to call
 
 ### Pending Todos
 
@@ -97,6 +100,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-17
-Stopped at: Completed 04-01-PLAN.md. SKILL.md (147 lines) + 3 references/ files created. /tabler Claude Code skill ready for use.
-Resume file: .planning/phases/04-claude-code-skill/04-01-SUMMARY.md
-Next action: Execute Phase 4 Plan 02 — create CLAUDE.md auto-activation hub
+Stopped at: Completed 04-02-PLAN.md. CLAUDE.md (30 lines) created. Phase 4 complete — full Claude Code skill package: SKILL.md + 3 references/ + CLAUDE.md + .mcp.json.
+Resume file: .planning/phases/04-claude-code-skill/04-02-SUMMARY.md
+Next action: Begin Phase 5 (if applicable per ROADMAP)

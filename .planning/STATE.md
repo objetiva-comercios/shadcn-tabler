@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 3: MCP Server Implementation — PHASE COMPLETE (all 3 plans done)
+**Current focus:** Phase 4: Claude Code Skill — Plan 01 complete (SKILL.md + references/ directory)
 
 ## Current Position
 
-Phase: 3 of 7 (MCP Server Implementation) — COMPLETE
-Plan: 3 of 3 in current phase — COMPLETE
-Status: Phase 3 fully complete. MCP server compiled, integrated with .mcp.json, and end-to-end verified.
-Last activity: 2026-02-17 — Phase 3 Plan 03 complete (npm install, tsc build, .mcp.json integration, all 3 tools + resources verified)
+Phase: 4 of 7 (Claude Code Skill) — In Progress
+Plan: 1 of 2 in current phase — COMPLETE
+Status: Phase 4 Plan 01 complete. SKILL.md created with YAML frontmatter and MCP-first workflow. 3 references/ files created.
+Last activity: 2026-02-17 — Phase 4 Plan 01 complete (SKILL.md 147 lines, references/token-mapping, transformation-patterns, universal-patterns)
 
-Progress: [██████░░░░] 57%
+Progress: [███████░░░] 64%
 
 ## Performance Metrics
 
@@ -30,9 +30,10 @@ Progress: [██████░░░░] 57%
 | 01    | 3     | 27m   | 9m       |
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
+| 04    | 1     | 3m    | 3m       |
 
 **Recent Trend:**
-- Last 5 plans: 02-03 (2m), 03-01 (4m), 03-02 (7m), 03-03 (3m)
+- Last 5 plans: 03-01 (4m), 03-02 (7m), 03-03 (3m), 04-01 (3m)
 - Trend: Consistent execution speed
 
 *Updated after each plan completion*
@@ -76,6 +77,10 @@ Recent decisions affecting current work:
 - [Phase 03-03]: notifications/initialized must be sent without id field (JSON-RPC notification) for server to process subsequent method calls
 - [Phase 03-03]: dist/ committed to mcp-server repo for reliability (no build step at Claude Code startup)
 - [Phase 03-03]: .mcp.json uses absolute Windows paths in args[] for cross-environment compatibility
+- 04-01: SKILL.md kept to 147 lines by moving all token tables and component examples to references/ directory
+- 04-01: MCP calls declared MANDATORY in SKILL.md with explicit CRITICAL warning — no exceptions for simple components
+- 04-01: Universal fallback for rounded-xl is rounded-md (not rounded-sm) — unknown components default to safer 6px; only confirmed interactive elements get 4px
+- 04-01: Batch mode uses natural language trigger phrases — simpler UX, no CLI flag parsing needed
 
 ### Pending Todos
 
@@ -92,6 +97,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-17
-Stopped at: Phase 3 Plan 03 COMPLETE. MCP server compiled (tsc, zero errors), .mcp.json updated with shadcn-tabler-mcp entry, end-to-end verified: 3 tools + 59 component + 6 token resources all respond. Phase 3 fully complete.
-Resume file: .planning/phases/03-mcp-server/03-03-SUMMARY.md
-Next action: Begin Phase 4 — remaining shadcn component transformations using MCP server for guidance
+Stopped at: Completed 04-01-PLAN.md. SKILL.md (147 lines) + 3 references/ files created. /tabler Claude Code skill ready for use.
+Resume file: .planning/phases/04-claude-code-skill/04-01-SUMMARY.md
+Next action: Execute Phase 4 Plan 02 — create CLAUDE.md auto-activation hub

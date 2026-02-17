@@ -83,11 +83,11 @@ Plans:
   3. Skill references MCP server tools and successfully queries component data during transformations
   4. CLAUDE.md provides project-level directives that work alongside skill for Tabler aesthetic implementation
   5. Developer can invoke skill to transform a shadcn component and receive accurate Tabler-styled result
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — SKILL.md with YAML frontmatter and transformation workflow + references/ directory
+- [ ] 04-02-PLAN.md — CLAUDE.md auto-activation hub and end-to-end skill verification
 
 ### Phase 5: Complete Component Coverage
 **Goal**: Transform all remaining 49 shadcn components using established patterns, MCP tools, and Skill guidance for complete coverage

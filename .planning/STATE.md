@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 1: Foundation & CSS Theming
+**Current focus:** Phase 2: Core Component Transformation (Top 10)
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation & CSS Theming)
-Plan: 2 of 3 in current phase
-Status: Executing
-Last activity: 2026-02-17 — Completed 01-02: Tabler design token extraction & 3-layer CSS variable system
+Phase: 2 of 7 (Core Component Transformation)
+Plan: 1 of ? in current phase
+Status: In progress
+Last activity: 2026-02-17 — Phase 2 Plan 01 complete (Button, Input, Card, Badge, Alert, Textarea transformed)
 
-Progress: [██░░░░░░░░] 20%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 8.5 min
-- Total execution time: 0.3 hours
+- Total plans completed: 4
+- Average duration: 7.5 min
+- Total execution time: 0.5 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01    | 2     | 17m   | 8.5m     |
+| 01    | 3     | 27m   | 9m       |
+| 02    | 1     | 3m    | 3m       |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (12m), 01-02 (5m)
-- Trend: Improving (faster execution)
+- Last 5 plans: 01-01 (12m), 01-02 (5m), 01-03 (10m), 02-01 (3m)
+- Trend: Consistent execution speed
 
 *Updated after each plan completion*
 
@@ -52,6 +53,14 @@ Recent decisions affecting current work:
 - 01-02: Expose full Tabler shade scales as Layer 1 primitives for developer flexibility
 - 01-02: Implement 6 core surface tokens (page, card, input, hover, elevated, secondary) for Phase 1
 - 01-02: Manual token extraction via direct file reading instead of SCSS compilation for reliability
+- 01-03: Heading sizes from Tabler formula ($font-size-base * multiplier), not arbitrary values
+- 01-03: --input shadcn alias maps to border color (shadcn convention), not surface-input
+- 01-03: Gray-100 for hover/secondary surfaces, gray-200 for borders (matches Tabler opacity-based values)
+- Visual verification: @tailwindcss/postcss + postcss.config.mjs required for Tailwind v4 to compile utility classes
+- Visual verification: @theme inline cannot use var() references to runtime variables — shadow values must be inlined
+- 02-01: Badge required no structural changes — shadcn rounded-full pill shape already matches Tabler badge visual style
+- 02-01: Textarea added via shadcn CLI then immediately transformed to match Input styling pattern
+- 02-01: Transformation patterns established: border-radius reduction (buttons/cards=4px, inputs=6px), height compaction (-4px), background solidification (bg-white), shadow subtlety (shadow-sm->shadow)
 
 ### Pending Todos
 
@@ -60,10 +69,13 @@ None yet.
 ### Blockers/Concerns
 
 - ~~Phase 1: CSS variable naming convention must be established upfront to prevent hardcoding and missing foreground colors~~ → RESOLVED: 3-layer system implemented with clear naming conventions
-- ~~Phase 2-7: All component work blocked until Phase 1 CSS Theming Layer complete (critical path)~~ → UNBLOCKED: CSS theming foundation complete (01-02)
+- ~~Phase 2-7: All component work blocked until Phase 1 CSS Theming Layer complete (critical path)~~ → UNBLOCKED: Phase 1 complete with visual verification
+- ~~Phase 2 note: Card border-radius (12px from shadcn `rounded-xl`) needs changing to Tabler's 4px during component transformation~~ → RESOLVED: rounded-xl -> rounded-sm in 02-01
+- ~~Phase 2 note: Input bg-transparent needs changing to explicit white bg with Tabler input shadow~~ → RESOLVED: bg-white dark:bg-input implemented in 02-01
 
 ## Session Continuity
 
 Last session: 2026-02-17
-Stopped at: Checkpoint at 01-03-PLAN.md Task 3 - Visual verification needed for theme switching and demo page
-Resume file: .planning/phases/01-foundation-css-theming/01-03-PLAN.md
+Stopped at: Phase 2 Plan 01 COMPLETE. Button, Input, Card, Badge, Alert, Textarea transformed to Tabler aesthetic. Zero TypeScript errors. Build passes.
+Resume file: .planning/phases/02-core-component-transformation/
+Next action: Execute Phase 2 Plan 02 — remaining core components (Table, Dialog, Select, Dropdown Menu, Tabs)

@@ -66,12 +66,12 @@ Plans:
   3. Token mapping resources return Tabler design values by category (colors, typography, spacing, etc.)
   4. All tool inputs validated with Zod schemas preventing invalid requests
   5. Developer can query component data and invoke transformations via Claude Code with MCP integration
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — MCP server package scaffold, entry point, 3 tools, 2 resources, data loader, transformer
+- [ ] 03-02-PLAN.md — 59 component JSON data files and 6 token category JSON data files
+- [ ] 03-03-PLAN.md — npm install, TypeScript build, .mcp.json integration, end-to-end verification
 
 ### Phase 4: Claude Code Skill
 **Goal**: Provide behavioral directives that guide Claude through Tabler transformations using the token system and MCP tools
@@ -149,7 +149,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Foundation & CSS Theming | 0/3 | Planned | - |
 | 2. Core Component Transformation | 0/2 | Complete    | 2026-02-17 |
-| 3. MCP Server Implementation | 0/3 | Not started | - |
+| 3. MCP Server Implementation | 0/3 | Planned | - |
 | 4. Claude Code Skill | 0/2 | Not started | - |
 | 5. Complete Component Coverage | 0/3 | Not started | - |
 | 6. Differentiators & Automation | 0/2 | Not started | - |

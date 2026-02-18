@@ -137,12 +137,12 @@ Plans:
   4. Cards and stat widgets display metrics using transformed Card, Badge, and Alert components
   5. Theme switcher toggles between light and dark modes throughout the entire dashboard
   6. Dashboard overview page combines navigation, stats, tables, and forms showing realistic admin use case
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 07-01: TBD
-- [ ] 07-02: TBD
-- [ ] 07-03: TBD
+- [ ] 07-01-PLAN.md — Dashboard layout shell (sidebar, navbar, breadcrumbs), mock data, overview page with stat cards, charts, alert banner
+- [ ] 07-02-PLAN.md — Customers page with TanStack Table (sorting, filtering, pagination, row selection) + revenue page with charts
+- [ ] 07-03-PLAN.md — Settings page with React Hook Form + Zod validated forms + end-to-end verification checkpoint
 
 ## Progress
 

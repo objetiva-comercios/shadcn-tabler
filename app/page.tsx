@@ -40,8 +40,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { AlertCircle, CheckCircle2, Info, ChevronDown, Settings, User, LogOut, HelpCircle } from "lucide-react"
+import { AlertCircle, CheckCircle2, Info, ChevronDown, Settings, User, LogOut, HelpCircle, LayoutDashboard, Users, TrendingUp, Eye, ArrowRight } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import Link from "next/link"
 
 const tableData = [
   { id: 1, name: "Alice Martin", role: "Admin", status: "active", email: "alice@example.com" },
@@ -76,6 +77,41 @@ export default function Home() {
             Visual validation of Tabler design tokens applied to shadcn components.
             Toggle between light and dark modes to see the complete theming system in action.
           </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Button asChild size="lg">
+              <Link href="/overview">
+                <LayoutDashboard className="h-4 w-4" />
+                Admin Dashboard
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/showcase">
+                <Eye className="h-4 w-4" />
+                Component Showcase
+              </Link>
+            </Button>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 pt-1">
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/customers">
+                <Users className="h-4 w-4" />
+                Customers
+              </Link>
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/revenue">
+                <TrendingUp className="h-4 w-4" />
+                Revenue
+              </Link>
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/settings">
+                <Settings className="h-4 w-4" />
+                Settings
+              </Link>
+            </Button>
+          </div>
         </section>
 
         {/* Typography Section */}

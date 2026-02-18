@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 6: Differentiators & Automation — IN PROGRESS (Plan 02 complete: docs subcommand generates 60 component markdown files)
+**Current focus:** Phase 6: Differentiators & Automation — COMPLETE (all 3 plans executed)
 
 ## Current Position
 
-Phase: 6 of 7 (Differentiators & Automation) — IN PROGRESS
-Plan: 2 of 3 in current phase — COMPLETE
-Status: 06-02 complete. docs subcommand implemented. `npx shadcn-tabler docs` generates 60 markdown files with class replacement tables or no-changes notes.
-Last activity: 2026-02-18 — Phase 6 Plan 02 complete (docs subcommand)
+Phase: 6 of 7 (Differentiators & Automation) — COMPLETE
+Plan: 3 of 3 in current phase — COMPLETE
+Status: 06-03 complete. diff subcommand implemented. `npx shadcn-tabler diff` captures Playwright screenshots of all 50 showcase components in vanilla + Tabler modes, generates ~1MB self-contained HTML report with pixel diffs. Phase 6 COMPLETE.
+Last activity: 2026-02-18 — Phase 6 Plan 03 complete (diff subcommand + vanilla rendering mode)
 
-Progress: [██████████] 97%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -40,6 +40,7 @@ Progress: [██████████] 97%
 
 *Updated after each plan completion*
 | Phase 06-differentiators-automation P01 | 5 | 2 tasks | 89 files |
+| Phase 06 P03 | 8 | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -110,6 +111,9 @@ Recent decisions affecting current work:
 - [Phase 06-differentiators-automation]: CSS injection idempotency via /* TABLER: inserted by shadcn-tabler migrate */ comment marker
 - [06-02]: docs subcommand generates GitHub-readable markdown tables for classReplacements; italic no-changes note for zero-replacement components
 - [06-02]: generateMarkdown() is a pure function — data loading and rendering cleanly separated
+- [Phase 06]: Vanilla mode overrides CSS variables in segment layout style block — simpler than conditional globals.css import
+- [Phase 06]: playwright installed as devDependency in CLI package — enables testing without requiring user pre-install
+- [Phase 06]: pixelmatch threshold 0.1 captures real visual changes while tolerating anti-aliasing artifacts
 
 ### Pending Todos
 
@@ -126,6 +130,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 06-02-PLAN.md. docs subcommand implemented. 60 markdown files generated from bundled JSON. Phase 6 Plan 2 COMPLETE.
-Resume file: .planning/phases/06-differentiators-automation/06-02-SUMMARY.md
-Next action: Begin Phase 6 Plan 03 (diff subcommand)
+Stopped at: Completed 06-03-PLAN.md. diff subcommand + vanilla rendering mode implemented. Phase 6 COMPLETE.
+Resume file: .planning/phases/06-differentiators-automation/06-03-SUMMARY.md
+Next action: Phase 7 (if defined) or project complete

@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 7: Demo Admin Dashboard — Plan 01 complete
+**Current focus:** Phase 7: Demo Admin Dashboard — Plan 02 complete
 
 ## Current Position
 
 Phase: 7 of 7 (Demo Admin Dashboard) — IN PROGRESS
-Plan: 1 of 3 in current phase — COMPLETE
-Status: 07-01 complete. Dashboard layout shell (sidebar + navbar + breadcrumbs), 3 mock data files (52 customers, 12-month revenue, 18 activity items), overview page with stat cards, Recharts charts, dismissible alert, and activity feed. @tanstack/react-table installed.
-Last activity: 2026-02-18 — Phase 7 Plan 01 complete (dashboard foundation + overview page)
+Plan: 2 of 3 in current phase — COMPLETE
+Status: 07-02 complete. Customers page with 52-row TanStack Table (sorting, filtering, pagination, row selection) and Revenue analytics page with 3 charts (line, area, bar) and 12-month breakdown table.
+Last activity: 2026-02-18 — Phase 7 Plan 02 complete (customers data table + revenue analytics)
 
-Progress: [█████████░] 92%
+Progress: [█████████░] 95%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 5.0 min
-- Total execution time: 0.76 hours
+- Total execution time: 0.89 hours
 
 **By Phase:**
 
@@ -33,16 +33,17 @@ Progress: [█████████░] 92%
 | 04    | 3     | 5m    | 1.7m     |
 | 05    | 5/5   | 82m   | 16.4m    |
 | 06    | 1/3   | 5m    | 5m       |
-| 07    | 1/3   | 15m   | 15m      |
+| 07    | 2/3   | 23m   | 11.5m    |
 
 **Recent Trend:**
-- Last 5 plans: 05-05 (53m), 06-01 (5m), 06-02 (8m), 06-03 (8m), 07-01 (15m)
-- Trend: 07-01 moderate — full dashboard shell + overview page
+- Last 5 plans: 06-01 (5m), 06-02 (8m), 06-03 (8m), 07-01 (15m), 07-02 (8m)
+- Trend: 07-02 fast — data table + revenue page, no deviations
 
 *Updated after each plan completion*
 | Phase 06-differentiators-automation P01 | 5 | 2 tasks | 89 files |
 | Phase 06 P03 | 8 | 2 tasks | 9 files |
 | Phase 07 P01 | 15 | 2 tasks | 10 files |
+| Phase 07 P02 | 8 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -119,6 +120,10 @@ Recent decisions affecting current work:
 - [07-01]: ThemeToggle moved from root layout to DashboardNavbar — fixed-position button removed, inline icon button added
 - [07-01]: BreadcrumbNav rendered in each page.tsx rather than usePathname() mapping in navbar — simpler per-page control
 - [07-01]: Recharts linearGradient used as native SVG JSX (lowercase), not Recharts named exports — they don't exist as named exports
+- [07-02]: DataTable generic type params <TData, TValue> allow reuse across any data shape without type casting
+- [07-02]: searchKey prop binds Input to a specific column filter — simpler API than exposing column filter state directly
+- [07-02]: Revenue page LineChart uses dual Y-axis: left for revenue ($k), right for raw subscription count
+- [07-02]: Revenue breakdown table uses native shadcn Table (not TanStack) — static 12-row display needs no interactivity
 
 ### Pending Todos
 
@@ -135,6 +140,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 07-01-PLAN.md. Dashboard foundation built — sidebar, navbar, mock data, overview page with charts and stat cards.
-Resume file: .planning/phases/07-demo-admin-dashboard/07-01-SUMMARY.md
-Next action: Phase 7 Plan 02 — Customers data table with TanStack Table + search/filter/sort
+Stopped at: Completed 07-02-PLAN.md. Customers TanStack Table + Revenue analytics page with 3 charts and breakdown table.
+Resume file: .planning/phases/07-demo-admin-dashboard/07-02-SUMMARY.md
+Next action: Phase 7 Plan 03 — Forms and settings pages

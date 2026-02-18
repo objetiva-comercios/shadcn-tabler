@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 6: Differentiators & Automation — IN PROGRESS (Plan 01 complete: shadcn-tabler CLI with migrate subcommand)
+**Current focus:** Phase 6: Differentiators & Automation — IN PROGRESS (Plan 02 complete: docs subcommand generates 60 component markdown files)
 
 ## Current Position
 
 Phase: 6 of 7 (Differentiators & Automation) — IN PROGRESS
-Plan: 1 of 3 in current phase — COMPLETE
-Status: 06-01 complete. shadcn-tabler CLI package created. migrate subcommand transforms components/ui/*.tsx and injects Tabler CSS into globals.css with idempotency.
-Last activity: 2026-02-18 — Phase 6 Plan 01 complete (CLI scaffold + migrate command)
+Plan: 2 of 3 in current phase — COMPLETE
+Status: 06-02 complete. docs subcommand implemented. `npx shadcn-tabler docs` generates 60 markdown files with class replacement tables or no-changes notes.
+Last activity: 2026-02-18 — Phase 6 Plan 02 complete (docs subcommand)
 
 Progress: [██████████] 97%
 
@@ -108,6 +108,8 @@ Recent decisions affecting current work:
 - [Phase 06-differentiators-automation]: CLI package is independent git repo (sibling to mcp-server); dist/ committed for zero-build reliability
 - [Phase 06-differentiators-automation]: Data bundled inside CLI package (src/data/) not external path — works after npx install
 - [Phase 06-differentiators-automation]: CSS injection idempotency via /* TABLER: inserted by shadcn-tabler migrate */ comment marker
+- [06-02]: docs subcommand generates GitHub-readable markdown tables for classReplacements; italic no-changes note for zero-replacement components
+- [06-02]: generateMarkdown() is a pure function — data loading and rendering cleanly separated
 
 ### Pending Todos
 
@@ -124,6 +126,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 06-01-PLAN.md. shadcn-tabler migrate subcommand functional. CLI package at shadcn-tabler-cli/. Phase 6 Plan 1 COMPLETE.
-Resume file: .planning/phases/06-differentiators-automation/06-01-SUMMARY.md
-Next action: Begin Phase 6 Plan 02 (diff subcommand)
+Stopped at: Completed 06-02-PLAN.md. docs subcommand implemented. 60 markdown files generated from bundled JSON. Phase 6 Plan 2 COMPLETE.
+Resume file: .planning/phases/06-differentiators-automation/06-02-SUMMARY.md
+Next action: Begin Phase 6 Plan 03 (diff subcommand)

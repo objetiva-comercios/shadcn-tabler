@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 5: Complete Component Coverage — COMPLETE (Plan 04 complete: all 60 MCP entries at CONFIRMED status, transformation-patterns.md covers all 60 components)
+**Current focus:** Phase 5: Complete Component Coverage — COMPLETE (Plan 05 complete: Playwright visual regression with 141 baselines at desktop/mobile-sm/tablet-md for all 46 component families)
 
 ## Current Position
 
 Phase: 5 of 7 (Complete Component Coverage) — COMPLETE
-Plan: 4 of 4 in current phase — COMPLETE
-Status: 05-04 complete. All 50 INFERRED MCP JSONs promoted to CONFIRMED with verified classReplacements. MCP server rebuilt. transformation-patterns.md expanded from 10 to 60 components.
-Last activity: 2026-02-18 — Phase 5 Plan 04 complete (60/60 MCP entries confirmed, patterns documented)
+Plan: 5 of 5 in current phase — COMPLETE
+Status: 05-05 complete. Playwright visual regression testing configured. Showcase page renders all 46 installable component families. 141 baseline PNGs generated at desktop (1280px), mobile-sm (576px), tablet-md (768px).
+Last activity: 2026-02-18 — Phase 5 Plan 05 complete (playwright + showcase + 141 baselines)
 
-Progress: [██████████] 90%
+Progress: [██████████] 95%
 
 ## Performance Metrics
 
@@ -31,11 +31,11 @@ Progress: [██████████] 90%
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
 | 04    | 3     | 5m    | 1.7m     |
-| 05    | 4/4   | 29m   | 7.3m     |
+| 05    | 5/5   | 82m   | 16.4m    |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (3m), 04-02 (1m), 04-03 (1m), 05-01 (11m)
-- Trend: 05-01 longer due to batch component install with interactive prompt handling
+- Last 5 plans: 05-01 (11m), 05-02 (6m), 05-03 (6m), 05-04 (0m), 05-05 (53m)
+- Trend: 05-05 longer due to Playwright baseline generation for 141 PNG files
 
 *Updated after each plan completion*
 
@@ -100,6 +100,9 @@ Recent decisions affecting current work:
 - 05-04: classReplacements sourced from actual TSX file inspection — not inferred universal patterns (ensures accuracy)
 - 05-04: 18 components confirmed as no-change: checkbox, label, switch, progress, form, sonner, avatar, breadcrumb, aspect-ratio, carousel, collapsible, pagination, resizable, scroll-area, separator, sheet, skeleton, direction
 - 05-04: MCP JSON data accuracy matters — inferred classReplacements for calendar, chart, input-otp, radio-group, toggle-group were incorrect and corrected during confirmation
+- 05-05: Section helper component generates data-testid from single template — 46 testids in DOM from 1 template line (grep count in source will show 1, not 46)
+- 05-05: Playwright fullPage screenshot crashes Chromium on very long pages — use viewport-only screenshot for showcase page baseline
+- 05-05: Playwright Node API (chromium.launch()) faster than CLI for bulk baseline generation — bypasses webServer startup overhead
 
 ### Pending Todos
 
@@ -116,6 +119,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 05-04-PLAN.md. All 60 MCP entries at CONFIRMED status. transformation-patterns.md covers all 60 components. Phase 5 COMPLETE.
-Resume file: .planning/phases/05-complete-component-coverage/05-04-SUMMARY.md
+Stopped at: Completed 05-05-PLAN.md. Playwright visual regression configured. Showcase page renders all 46 components. 141 baseline PNGs at 3 viewports. Phase 5 COMPLETE.
+Resume file: .planning/phases/05-complete-component-coverage/05-05-SUMMARY.md
 Next action: Begin Phase 6 (next phase in roadmap)

@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "../node_modules/tw-animate-css/dist/tw-animate.css";
+@import "../node_modules/shadcn/dist/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -55,6 +55,15 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Shadow scale — Tabler values (inline, @theme can't resolve var() at build time) */
+    --shadow-xs: 0 1px 1px rgba(18, 18, 23, 0.06);
+    --shadow-sm: 0 1px 3px 0 rgba(18, 18, 23, 0.1), 0 1px 2px 0 rgba(18, 18, 23, 0.06);
+    --shadow: rgba(18, 18, 23, 0.04) 0 2px 4px 0;
+    --shadow-md: 0 4px 6px -1px rgba(18, 18, 23, 0.1), 0 2px 4px -1px rgba(18, 18, 23, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(18, 18, 23, 0.1), 0 4px 6px -2px rgba(18, 18, 23, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(18, 18, 23, 0.1), 0 10px 10px -5px rgba(18, 18, 23, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(18, 18, 23, 0.25);
 }
 
 /* ========================================
@@ -155,6 +164,14 @@
     --tabler-shadow-border: inset 0 0 0 1px rgba(4, 32, 69, 0.1);
     --tabler-shadow-input: 0 1px 1px rgba(18, 18, 23, 0.06);
     --tabler-shadow-card: 0 0 4px rgba(18, 18, 23, 0.04);
+    --sidebar: hsl(0 0% 98%);
+    --sidebar-foreground: hsl(240 5.3% 26.1%);
+    --sidebar-primary: hsl(240 5.9% 10%);
+    --sidebar-primary-foreground: hsl(0 0% 98%);
+    --sidebar-accent: hsl(240 4.8% 95.9%);
+    --sidebar-accent-foreground: hsl(240 5.9% 10%);
+    --sidebar-border: hsl(220 13% 91%);
+    --sidebar-ring: hsl(217.2 91.2% 59.8%);
 }
 
 /* ========================================
@@ -216,6 +233,14 @@
     --border-default: var(--tabler-gray-700);
     --border-subtle: var(--tabler-gray-800);
     --border-strong: var(--tabler-gray-600);
+    --sidebar: hsl(240 5.9% 10%);
+    --sidebar-foreground: hsl(240 4.8% 95.9%);
+    --sidebar-primary: hsl(224.3 76.3% 48%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --sidebar-accent: hsl(240 3.7% 15.9%);
+    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+    --sidebar-border: hsl(240 3.7% 15.9%);
+    --sidebar-ring: hsl(217.2 91.2% 59.8%);
 }
 
 /* ========================================
@@ -293,10 +318,10 @@
         line-height: var(--tabler-line-height-base);
     }
 
-    h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
-    h2 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
-    h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-    h4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
-    h5 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
-    h6 { font-size: 0.625rem; line-height: 1rem; font-weight: 600; }
+    h1 { font-size: 2.1875rem; line-height: 1.1428571429; font-weight: 600; }
+    h2 { font-size: 1.53125rem; line-height: 1.1428571429; font-weight: 600; }
+    h3 { font-size: 1.09375rem; line-height: 1.4285714286; font-weight: 600; }
+    h4 { font-size: 0.875rem; line-height: 1.4285714286; font-weight: 600; }
+    h5 { font-size: 0.765625rem; line-height: 1.4285714286; font-weight: 600; }
+    h6 { font-size: 0.65625rem; line-height: 1.4285714286; font-weight: 600; }
 }

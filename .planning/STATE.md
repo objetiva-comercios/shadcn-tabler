@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 5: Complete Component Coverage — IN PROGRESS (Plan 03 complete: 18 overlay, layout, and utility components reviewed, 7 transformed)
+**Current focus:** Phase 5: Complete Component Coverage — COMPLETE (Plan 04 complete: all 60 MCP entries at CONFIRMED status, transformation-patterns.md covers all 60 components)
 
 ## Current Position
 
-Phase: 5 of 7 (Complete Component Coverage) — IN PROGRESS
-Plan: 3 of 4 in current phase — COMPLETE
-Status: 05-03 complete. 18 overlay/layout/utility components reviewed — 7 files modified (menubar, navigation-menu, popover, tabs, tooltip, chart, sidebar), 10 structural components verified as needing zero changes. TypeScript compiles clean. Ready for Plan 04 (final transformation batch).
-Last activity: 2026-02-18 — Phase 5 Plan 03 complete (18 components reviewed, 7 transformed)
+Phase: 5 of 7 (Complete Component Coverage) — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE
+Status: 05-04 complete. All 50 INFERRED MCP JSONs promoted to CONFIRMED with verified classReplacements. MCP server rebuilt. transformation-patterns.md expanded from 10 to 60 components.
+Last activity: 2026-02-18 — Phase 5 Plan 04 complete (60/60 MCP entries confirmed, patterns documented)
 
-Progress: [█████████░] 85%
+Progress: [██████████] 90%
 
 ## Performance Metrics
 
@@ -31,7 +31,7 @@ Progress: [█████████░] 85%
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
 | 04    | 3     | 5m    | 1.7m     |
-| 05    | 3/4   | 23m   | 7.7m     |
+| 05    | 4/4   | 29m   | 7.3m     |
 
 **Recent Trend:**
 - Last 5 plans: 04-01 (3m), 04-02 (1m), 04-03 (1m), 05-01 (11m)
@@ -97,6 +97,9 @@ Recent decisions affecting current work:
 - 05-03: 10 structural components (aspect-ratio, avatar, breadcrumb, carousel, collapsible, pagination, resizable, scroll-area, separator, skeleton) verified as needing zero visual class changes
 - 05-03: Pagination inherits rounded-sm from already-transformed Button via buttonVariants — no inline class changes needed
 - 05-03: SidebarMenuButton, MenuAction, GroupAction, MenuBadge, MenuSubButton: rounded-md->rounded-sm as interactive elements
+- 05-04: classReplacements sourced from actual TSX file inspection — not inferred universal patterns (ensures accuracy)
+- 05-04: 18 components confirmed as no-change: checkbox, label, switch, progress, form, sonner, avatar, breadcrumb, aspect-ratio, carousel, collapsible, pagination, resizable, scroll-area, separator, sheet, skeleton, direction
+- 05-04: MCP JSON data accuracy matters — inferred classReplacements for calendar, chart, input-otp, radio-group, toggle-group were incorrect and corrected during confirmation
 
 ### Pending Todos
 
@@ -113,6 +116,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 05-03-PLAN.md. 18 overlay/layout/utility components reviewed, 7 transformed. TypeScript compiles clean.
-Resume file: .planning/phases/05-complete-component-coverage/05-03-SUMMARY.md
-Next action: Begin Phase 5 Plan 04 (final component batch)
+Stopped at: Completed 05-04-PLAN.md. All 60 MCP entries at CONFIRMED status. transformation-patterns.md covers all 60 components. Phase 5 COMPLETE.
+Resume file: .planning/phases/05-complete-component-coverage/05-04-SUMMARY.md
+Next action: Begin Phase 6 (next phase in roadmap)

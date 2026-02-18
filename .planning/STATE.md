@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 4: Claude Code Skill — COMPLETE (SKILL.md + references/ + CLAUDE.md auto-activation hub + map-tokens gap closure)
+**Current focus:** Phase 5: Complete Component Coverage — IN PROGRESS (Plan 01 complete: 46 components installed, form.json MCP entry created)
 
 ## Current Position
 
-Phase: 4 of 7 (Claude Code Skill) — COMPLETE
-Plan: 3 of 3 in current phase — COMPLETE
-Status: Phase 4 complete. All three MCP tools (query-aesthetic, transform-component, map-tokens) referenced in skill package. SKIL-04 gap closed.
-Last activity: 2026-02-18 — Phase 4 Plan 03 complete (map-tokens gap closure — all 3 MCP tools now referenced)
+Phase: 5 of 7 (Complete Component Coverage) — IN PROGRESS
+Plan: 1 of 4 in current phase — COMPLETE
+Status: 05-01 complete. 46 shadcn components in components/ui/. Phase 2 transformations preserved. form.json MCP entry created. Ready for Plans 02 and 03 (transformation).
+Last activity: 2026-02-18 — Phase 5 Plan 01 complete (36 components installed, form.json added to MCP server)
 
-Progress: [████████░░] 71%
+Progress: [█████████░] 75%
 
 ## Performance Metrics
 
@@ -31,10 +31,11 @@ Progress: [████████░░] 71%
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
 | 04    | 3     | 5m    | 1.7m     |
+| 05    | 1/4   | 11m   | 11m      |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (3m), 04-01 (3m), 04-02 (1m), 04-03 (1m)
-- Trend: Consistent execution speed
+- Last 5 plans: 04-01 (3m), 04-02 (1m), 04-03 (1m), 05-01 (11m)
+- Trend: 05-01 longer due to batch component install with interactive prompt handling
 
 *Updated after each plan completion*
 
@@ -86,6 +87,9 @@ Recent decisions affecting current work:
 - 04-02: MCP server referenced by name and tool names so Claude knows exactly what to call
 - 04-03: map-tokens is optional (Step 1b), not mandatory — only call when a specific token mapping is unclear during transformation
 - 04-03: token-mapping.md retains offline/bulk reference role; map-tokens is for on-demand single-token resolution during active transformation
+- 05-01: Install components individually (not batch) — shadcn CLI still prompts interactively for existing files even with --yes flag
+- 05-01: Node.js spawn wrapper with stdout monitoring is the reliable method for shadcn CLI interactive prompts in non-TTY environments (Python unavailable)
+- 05-01: form.json status=inferred with empty classReplacements — Form wraps React Hook Form, visual transformations belong in child Input/Label components
 
 ### Pending Todos
 
@@ -102,6 +106,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 04-03-PLAN.md. map-tokens gap closure — all 3 MCP tools referenced in SKILL.md, CLAUDE.md, and token-mapping.md. SKIL-04 verified complete.
-Resume file: .planning/phases/04-claude-code-skill/04-03-SUMMARY.md
-Next action: Begin Phase 5 (if applicable per ROADMAP)
+Stopped at: Completed 05-01-PLAN.md. 36 components installed (46 total), form.json MCP entry created, MCP server rebuilt. Phase 2 transformations preserved.
+Resume file: .planning/phases/05-complete-component-coverage/05-01-SUMMARY.md
+Next action: Begin Phase 5 Plan 02 (transform Group A components)

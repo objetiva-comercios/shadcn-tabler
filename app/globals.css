@@ -195,7 +195,7 @@
     --interactive-info: var(--tabler-info);
 
     /* Text hierarchy */
-    --text-primary: var(--tabler-gray-900);
+    --text-primary: var(--tabler-gray-700);
     --text-secondary: var(--tabler-gray-500);
     --text-muted: var(--tabler-gray-400);
     --text-on-primary: var(--tabler-white);

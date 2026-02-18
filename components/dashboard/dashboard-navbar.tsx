@@ -56,7 +56,7 @@ function ThemeToggleButton() {
 
 export function DashboardNavbar({ breadcrumbs = [] }: DashboardNavbarProps) {
   return (
-    <header className="flex h-14 items-center gap-2 border-b border-border bg-background px-4">
+    <header className="flex h-14 items-center gap-2 border-b border-border bg-card px-4">
       <div className="flex items-center gap-2">
         <SidebarTrigger />
         <Separator orientation="vertical" className="h-5" />

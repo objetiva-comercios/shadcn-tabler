@@ -92,7 +92,7 @@ export function DataTable<TData, TValue>({
       </div>
 
       {/* Table */}
-      <Card>
+      <Card className="p-0">
         <CardContent className="p-0">
           <div className="overflow-auto">
             <Table>
@@ -173,10 +173,14 @@ export function DataTable<TData, TValue>({
       {/* Pagination */}
       <div className="flex items-center justify-between">
         <span className="text-sm text-muted-foreground">
-          Page {table.getState().pagination.pageIndex + 1} of{" "}
-          {table.getPageCount()}
+          Showing {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1} to{" "}
+          {Math.min(
+            (table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize,
+            totalCount
+          )}{" "}
+          of {totalCount} entries
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <Button
             variant="outline"
             size="sm"
@@ -185,6 +189,44 @@ export function DataTable<TData, TValue>({
           >
             Previous
           </Button>
+          {Array.from({ length: table.getPageCount() }, (_, i) => i).map((pageIndex) => {
+            const currentPage = table.getState().pagination.pageIndex;
+            const totalPages = table.getPageCount();
+            // Show: first, last, current, current-1, current+1
+            const show =
+              pageIndex === 0 ||
+              pageIndex === totalPages - 1 ||
+              Math.abs(pageIndex - currentPage) <= 1;
+            const showEllipsisBefore =
+              pageIndex === currentPage - 2 && currentPage > 2;
+            const showEllipsisAfter =
+              pageIndex === currentPage + 2 && currentPage < totalPages - 3;
+
+            if (showEllipsisBefore || showEllipsisAfter) {
+              return (
+                <span
+                  key={pageIndex}
+                  className="px-2 text-sm text-muted-foreground"
+                >
+                  ...
+                </span>
+              );
+            }
+
+            if (!show) return null;
+
+            return (
+              <Button
+                key={pageIndex}
+                variant={pageIndex === currentPage ? "default" : "outline"}
+                size="sm"
+                className="min-w-[2.25rem]"
+                onClick={() => table.setPageIndex(pageIndex)}
+              >
+                {pageIndex + 1}
+              </Button>
+            );
+          })}
           <Button
             variant="outline"
             size="sm"

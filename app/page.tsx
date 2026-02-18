@@ -41,6 +41,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { AlertCircle, CheckCircle2, Info, ChevronDown, Settings, User, LogOut, HelpCircle } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const tableData = [
   { id: 1, name: "Alice Martin", role: "Admin", status: "active", email: "alice@example.com" },
@@ -63,6 +64,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen p-8 md:p-16">
+      <ThemeToggle />
       <div className="max-w-6xl mx-auto space-y-12">
 
         {/* Header */}
@@ -154,15 +156,15 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex flex-col items-center gap-1">
                 <Button size="sm">Small</Button>
-                <span className="text-xs text-muted-foreground">sm (h-7)</span>
+                <span className="text-xs text-muted-foreground">sm (h-8)</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Button>Default</Button>
-                <span className="text-xs text-muted-foreground">default (h-8)</span>
+                <span className="text-xs text-muted-foreground">default (h-9)</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Button size="lg">Large</Button>
-                <span className="text-xs text-muted-foreground">lg (h-9)</span>
+                <span className="text-xs text-muted-foreground">lg (h-10)</span>
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Button variant="outline" disabled>Disabled</Button>
@@ -280,7 +282,7 @@ export default function Home() {
         {/* 7. Table */}
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold border-b pb-2">7. Table</h2>
-          <Card>
+          <Card className="p-0">
             <CardContent className="p-0">
               <Table>
                 <TableCaption className="pb-3">Team members and their roles</TableCaption>
@@ -327,7 +329,7 @@ export default function Home() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-2">
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label className="text-sm font-medium">Full Name</label>
                     <Input
                       placeholder="Jane Doe"
@@ -335,7 +337,7 @@ export default function Home() {
                       onChange={(e) => setDialogName(e.target.value)}
                     />
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <label className="text-sm font-medium">Email Address</label>
                     <Input placeholder="jane@example.com" type="email" />
                   </div>
@@ -360,7 +362,7 @@ export default function Home() {
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold border-b pb-2">9. Select</h2>
           <div className="flex flex-wrap items-start gap-6 max-w-2xl">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Assign Role</label>
               <Select value={selectedRole} onValueChange={setSelectedRole}>
                 <SelectTrigger className="w-48">
@@ -378,7 +380,7 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">Selected: <strong>{selectedRole}</strong></p>
               )}
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Time Zone</label>
               <Select>
                 <SelectTrigger className="w-56">

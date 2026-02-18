@@ -316,11 +316,15 @@
         @apply bg-background text-foreground;
         font-size: var(--tabler-font-size-base);
         line-height: var(--tabler-line-height-base);
+        letter-spacing: -0.011em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: "cv03", "cv04", "cv11";
     }
 
-    h1 { font-size: 2.1875rem; line-height: 1.1428571429; font-weight: 600; }
-    h2 { font-size: 1.53125rem; line-height: 1.1428571429; font-weight: 600; }
-    h3 { font-size: 1.09375rem; line-height: 1.4285714286; font-weight: 600; }
+    h1 { font-size: 2.1875rem; line-height: 1.1428571429; font-weight: 600; letter-spacing: -0.02em; }
+    h2 { font-size: 1.53125rem; line-height: 1.1428571429; font-weight: 600; letter-spacing: -0.02em; }
+    h3 { font-size: 1.09375rem; line-height: 1.4285714286; font-weight: 600; letter-spacing: -0.011em; }
     h4 { font-size: 0.875rem; line-height: 1.4285714286; font-weight: 600; }
     h5 { font-size: 0.765625rem; line-height: 1.4285714286; font-weight: 600; }
     h6 { font-size: 0.65625rem; line-height: 1.4285714286; font-weight: 600; }

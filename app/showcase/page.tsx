@@ -217,6 +217,7 @@ import {
 } from "@/components/ui/sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import {
   AlertCircle,
   Bold,
@@ -276,6 +277,7 @@ export default function ShowcasePage() {
   return (
     <TooltipProvider>
       <Toaster />
+      <ThemeToggle />
       <main className="min-h-screen p-6">
         <div className="max-w-5xl mx-auto space-y-4">
           <h1 className="text-2xl font-bold">Component Showcase</h1>

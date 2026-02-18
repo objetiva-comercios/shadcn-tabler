@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Core Component Transformation** - Top 10 most-used shadcn components with Tabler aesthetic (completed 2026-02-17)
 - [x] **Phase 3: MCP Server Implementation** - Automated transformation tools and component data resources (completed 2026-02-17)
 - [ ] **Phase 4: Claude Code Skill** - Behavioral directives for Tabler-styled shadcn implementation
-- [ ] **Phase 5: Complete Component Coverage** - Transform remaining 49 shadcn components
+- [x] **Phase 5: Complete Component Coverage** - Transform remaining 49 shadcn components (completed 2026-02-18)
 - [ ] **Phase 6: Differentiators & Automation** - Visual diff tool, automated migration, component mapping docs
 - [ ] **Phase 7: Demo Admin Dashboard** - Next.js admin with navigation, tables, forms, stats, theme switcher
 
@@ -83,11 +83,12 @@ Plans:
   3. Skill references MCP server tools and successfully queries component data during transformations
   4. CLAUDE.md provides project-level directives that work alongside skill for Tabler aesthetic implementation
   5. Developer can invoke skill to transform a shadcn component and receive accurate Tabler-styled result
-**Plans**: 2 plans
+**Plans**: 3 plans
 
 Plans:
 - [ ] 04-01-PLAN.md — SKILL.md with YAML frontmatter and transformation workflow + references/ directory
 - [ ] 04-02-PLAN.md — CLAUDE.md auto-activation hub and end-to-end skill verification
+- [ ] 04-03-PLAN.md — Gap closure: add map-tokens MCP tool references to SKILL.md, CLAUDE.md, and token-mapping.md
 
 ### Phase 5: Complete Component Coverage
 **Goal**: Transform all remaining 49 shadcn components using established patterns, MCP tools, and Skill guidance for complete coverage
@@ -99,12 +100,14 @@ Plans:
   3. Visual regression testing setup catches unintended changes
   4. Mobile responsiveness validated at Tabler's breakpoints for all components
   5. Developer can browse complete transformation rule set covering every shadcn component
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
-- [ ] 05-03: TBD
+- [ ] 05-01-PLAN.md — Install all 36 remaining shadcn components + create form.json MCP entry
+- [ ] 05-02-PLAN.md — Transform 18 form control and navigation components (batch 1)
+- [ ] 05-03-PLAN.md — Transform 18 overlay, layout, and utility components (batch 2)
+- [ ] 05-04-PLAN.md — Promote all 49 INFERRED MCP entries to CONFIRMED + update documentation
+- [ ] 05-05-PLAN.md — Playwright visual regression testing + mobile responsiveness validation
 
 ### Phase 6: Differentiators & Automation
 **Goal**: Add competitive differentiators - visual diff comparison, automated migration, and auto-generated component mapping docs
@@ -116,11 +119,12 @@ Plans:
   3. Component mapping documentation auto-generated for all 59 components with transformation logic and examples
   4. Developer can run visual diff on any component and see Tabler transformation accuracy
   5. Developer can point migration tool at existing shadcn project and get fully transformed components
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
+- [ ] 06-01-PLAN.md — CLI package scaffold + migrate subcommand (Commander.js, bundled JSON data, class replacement, CSS injection)
+- [ ] 06-02-PLAN.md — Docs subcommand (auto-generate 60 markdown files from bundled component JSON data)
+- [ ] 06-03-PLAN.md — Visual diff subcommand (vanilla showcase rendering, Playwright screenshots, pixelmatch, HTML report)
 
 ### Phase 7: Demo Admin Dashboard
 **Goal**: Prove the complete toolkit works with a polished Next.js admin dashboard showcasing all transformed components in realistic context
@@ -151,6 +155,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. Core Component Transformation | 0/2 | Complete    | 2026-02-17 |
 | 3. MCP Server Implementation | 0/3 | Complete    | 2026-02-17 |
 | 4. Claude Code Skill | 0/2 | Not started | - |
-| 5. Complete Component Coverage | 0/3 | Not started | - |
-| 6. Differentiators & Automation | 0/2 | Not started | - |
+| 5. Complete Component Coverage | 0/5 | Complete    | 2026-02-18 |
+| 6. Differentiators & Automation | 0/3 | Planned | - |
 | 7. Demo Admin Dashboard | 0/3 | Not started | - |

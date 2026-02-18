@@ -353,27 +353,79 @@ export default function ShowcasePage() {
           </Section>
 
           <Section id="table" title="Table">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>Alice Martin</TableCell>
-                  <TableCell>Admin</TableCell>
-                  <TableCell><Badge>Active</Badge></TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>Bob Chen</TableCell>
-                  <TableCell>Editor</TableCell>
-                  <TableCell><Badge variant="secondary">Inactive</Badge></TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+            <Card className="p-0">
+              <CardContent className="p-0">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Name</TableHead>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Email</TableHead>
+                      <TableHead>Role</TableHead>
+                      <TableHead className="text-right"></TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-medium">Paweł Kuna</TableCell>
+                      <TableCell>UI Designer, Training</TableCell>
+                      <TableCell className="text-muted-foreground">paweluna@howstuffworks.com</TableCell>
+                      <TableCell className="text-muted-foreground">User</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Jeffie Lewzey</TableCell>
+                      <TableCell>Chemical Engineer, Support</TableCell>
+                      <TableCell className="text-muted-foreground">jlewzey1@seesaa.net</TableCell>
+                      <TableCell className="text-muted-foreground">User</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Mallory Hulme</TableCell>
+                      <TableCell>Geologist IV, Support</TableCell>
+                      <TableCell className="text-muted-foreground">mhulme2@domainmarket.com</TableCell>
+                      <TableCell className="text-muted-foreground">User</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Dunn Slane</TableCell>
+                      <TableCell>Research Nurse, Sales</TableCell>
+                      <TableCell className="text-muted-foreground">dslane3@epa.gov</TableCell>
+                      <TableCell className="text-emerald-600">Owner</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Emmy Levet</TableCell>
+                      <TableCell>VP Product Management, Accounting</TableCell>
+                      <TableCell className="text-muted-foreground">elevet4@senate.gov</TableCell>
+                      <TableCell className="text-muted-foreground">User</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Maryjo Lebarree</TableCell>
+                      <TableCell>Civil Engineer, Product Management</TableCell>
+                      <TableCell className="text-muted-foreground">mlebarree5@unc.edu</TableCell>
+                      <TableCell className="text-muted-foreground">User</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Egan Poetz</TableCell>
+                      <TableCell>Research Nurse, Engineering</TableCell>
+                      <TableCell className="text-muted-foreground">epoetz6@free.fr</TableCell>
+                      <TableCell className="text-primary">Admin</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-medium">Kellie Skingley</TableCell>
+                      <TableCell>Teacher, Services</TableCell>
+                      <TableCell className="text-muted-foreground">kskingley7@columbia.edu</TableCell>
+                      <TableCell className="text-emerald-600">Owner</TableCell>
+                      <TableCell className="text-right"><a href="#" className="text-primary font-medium text-sm">Edit</a></TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
           </Section>
 
           <Section id="dialog" title="Dialog">
@@ -858,7 +910,7 @@ export default function ShowcasePage() {
           </Section>
 
           <Section id="carousel" title="Carousel">
-            <div className="max-w-xs">
+            <div className="max-w-xs mx-auto px-12">
               <Carousel>
                 <CarouselContent>
                   <CarouselItem>

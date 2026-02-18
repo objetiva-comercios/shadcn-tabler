@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 4: Claude Code Skill — COMPLETE (SKILL.md + references/ + CLAUDE.md auto-activation hub)
+**Current focus:** Phase 4: Claude Code Skill — COMPLETE (SKILL.md + references/ + CLAUDE.md auto-activation hub + map-tokens gap closure)
 
 ## Current Position
 
 Phase: 4 of 7 (Claude Code Skill) — COMPLETE
-Plan: 2 of 2 in current phase — COMPLETE
-Status: Phase 4 complete. CLAUDE.md created at project root. Full Claude Code skill package: SKILL.md (147 lines) + 3 references/ files + CLAUDE.md (30 lines) + .mcp.json.
-Last activity: 2026-02-17 — Phase 4 Plan 02 complete (CLAUDE.md auto-activation hub, complete skill package verified)
+Plan: 3 of 3 in current phase — COMPLETE
+Status: Phase 4 complete. All three MCP tools (query-aesthetic, transform-component, map-tokens) referenced in skill package. SKIL-04 gap closed.
+Last activity: 2026-02-18 — Phase 4 Plan 03 complete (map-tokens gap closure — all 3 MCP tools now referenced)
 
 Progress: [████████░░] 71%
 
@@ -30,10 +30,10 @@ Progress: [████████░░] 71%
 | 01    | 3     | 27m   | 9m       |
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
-| 04    | 2     | 4m    | 2m       |
+| 04    | 3     | 5m    | 1.7m     |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (7m), 03-03 (3m), 04-01 (3m), 04-02 (1m)
+- Last 5 plans: 03-03 (3m), 04-01 (3m), 04-02 (1m), 04-03 (1m)
 - Trend: Consistent execution speed
 
 *Updated after each plan completion*
@@ -84,6 +84,8 @@ Recent decisions affecting current work:
 - 04-02: CLAUDE.md is a 30-line trigger-and-pointer hub — SKILL.md has the HOW, CLAUDE.md has the WHEN and WHERE
 - 04-02: Auto-activation scoped to components/ui/ directory to avoid over-triggering
 - 04-02: MCP server referenced by name and tool names so Claude knows exactly what to call
+- 04-03: map-tokens is optional (Step 1b), not mandatory — only call when a specific token mapping is unclear during transformation
+- 04-03: token-mapping.md retains offline/bulk reference role; map-tokens is for on-demand single-token resolution during active transformation
 
 ### Pending Todos
 
@@ -99,7 +101,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-17
-Stopped at: Completed 04-02-PLAN.md. CLAUDE.md (30 lines) created. Phase 4 complete — full Claude Code skill package: SKILL.md + 3 references/ + CLAUDE.md + .mcp.json.
-Resume file: .planning/phases/04-claude-code-skill/04-02-SUMMARY.md
+Last session: 2026-02-18
+Stopped at: Completed 04-03-PLAN.md. map-tokens gap closure — all 3 MCP tools referenced in SKILL.md, CLAUDE.md, and token-mapping.md. SKIL-04 verified complete.
+Resume file: .planning/phases/04-claude-code-skill/04-03-SUMMARY.md
 Next action: Begin Phase 5 (if applicable per ROADMAP)

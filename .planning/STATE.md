@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 5: Complete Component Coverage — IN PROGRESS (Plan 01 complete: 46 components installed, form.json MCP entry created)
+**Current focus:** Phase 5: Complete Component Coverage — IN PROGRESS (Plan 02 complete: 18 form control and navigation components transformed)
 
 ## Current Position
 
 Phase: 5 of 7 (Complete Component Coverage) — IN PROGRESS
-Plan: 1 of 4 in current phase — COMPLETE
-Status: 05-01 complete. 46 shadcn components in components/ui/. Phase 2 transformations preserved. form.json MCP entry created. Ready for Plans 02 and 03 (transformation).
-Last activity: 2026-02-18 — Phase 5 Plan 01 complete (36 components installed, form.json added to MCP server)
+Plan: 2 of 4 in current phase — COMPLETE
+Status: 05-02 complete. 18 components transformed with Tabler aesthetic (border-radius, height compaction, dark mode solidification). TypeScript compiles clean. Ready for Plan 03 (next transformation batch).
+Last activity: 2026-02-17 — Phase 5 Plan 02 complete (18 components transformed)
 
-Progress: [█████████░] 75%
+Progress: [█████████░] 80%
 
 ## Performance Metrics
 
@@ -31,7 +31,7 @@ Progress: [█████████░] 75%
 | 02    | 3     | 9m    | 3m       |
 | 03    | 3     | 14m   | 4.7m     |
 | 04    | 3     | 5m    | 1.7m     |
-| 05    | 1/4   | 11m   | 11m      |
+| 05    | 2/4   | 19m   | 9.5m     |
 
 **Recent Trend:**
 - Last 5 plans: 04-01 (3m), 04-02 (1m), 04-03 (1m), 05-01 (11m)
@@ -90,6 +90,9 @@ Recent decisions affecting current work:
 - 05-01: Install components individually (not batch) — shadcn CLI still prompts interactively for existing files even with --yes flag
 - 05-01: Node.js spawn wrapper with stdout monitoring is the reliable method for shadcn CLI interactive prompts in non-TTY environments (Python unavailable)
 - 05-01: form.json status=inferred with empty classReplacements — Form wraps React Hook Form, visual transformations belong in child Input/Label components
+- 05-02: 6 of 18 components required no changes (checkbox, label, switch, progress, form, sonner) — already Tabler-compatible or use CSS variables
+- 05-02: Toggle/ToggleGroup height compaction applies button sizing rules (h-9→h-8, h-8→h-7, h-10→h-9) as button-like interactive elements
+- 05-02: Drawer side panels (left/right) retain no border radius — only top/bottom drawers get rounded-sm corners
 
 ### Pending Todos
 
@@ -105,7 +108,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-18
-Stopped at: Completed 05-01-PLAN.md. 36 components installed (46 total), form.json MCP entry created, MCP server rebuilt. Phase 2 transformations preserved.
-Resume file: .planning/phases/05-complete-component-coverage/05-01-SUMMARY.md
-Next action: Begin Phase 5 Plan 02 (transform Group A components)
+Last session: 2026-02-17
+Stopped at: Completed 05-02-PLAN.md. 18 form control and navigation components transformed with Tabler aesthetic. TypeScript compiles clean.
+Resume file: .planning/phases/05-complete-component-coverage/05-02-SUMMARY.md
+Next action: Begin Phase 5 Plan 03 (transform next batch of components)

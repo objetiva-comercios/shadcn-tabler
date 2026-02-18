@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-16)
 
 **Core value:** Every shadcn component must look indistinguishable from a native Tabler component — same colors, typography, spacing, borders, and shadows — while retaining full shadcn functionality and API.
-**Current focus:** Phase 5: Complete Component Coverage — COMPLETE (Plan 05 complete: Playwright visual regression with 141 baselines at desktop/mobile-sm/tablet-md for all 46 component families)
+**Current focus:** Phase 6: Differentiators & Automation — IN PROGRESS (Plan 01 complete: shadcn-tabler CLI with migrate subcommand)
 
 ## Current Position
 
-Phase: 5 of 7 (Complete Component Coverage) — COMPLETE
-Plan: 5 of 5 in current phase — COMPLETE
-Status: 05-05 complete. Playwright visual regression testing configured. Showcase page renders all 46 installable component families. 141 baseline PNGs generated at desktop (1280px), mobile-sm (576px), tablet-md (768px).
-Last activity: 2026-02-18 — Phase 5 Plan 05 complete (playwright + showcase + 141 baselines)
+Phase: 6 of 7 (Differentiators & Automation) — IN PROGRESS
+Plan: 1 of 3 in current phase — COMPLETE
+Status: 06-01 complete. shadcn-tabler CLI package created. migrate subcommand transforms components/ui/*.tsx and injects Tabler CSS into globals.css with idempotency.
+Last activity: 2026-02-18 — Phase 6 Plan 01 complete (CLI scaffold + migrate command)
 
-Progress: [██████████] 95%
+Progress: [██████████] 97%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
-- Average duration: 4.7 min
-- Total execution time: 0.68 hours
+- Total plans completed: 10
+- Average duration: 5.0 min
+- Total execution time: 0.76 hours
 
 **By Phase:**
 
@@ -32,12 +32,14 @@ Progress: [██████████] 95%
 | 03    | 3     | 14m   | 4.7m     |
 | 04    | 3     | 5m    | 1.7m     |
 | 05    | 5/5   | 82m   | 16.4m    |
+| 06    | 1/3   | 5m    | 5m       |
 
 **Recent Trend:**
-- Last 5 plans: 05-01 (11m), 05-02 (6m), 05-03 (6m), 05-04 (0m), 05-05 (53m)
-- Trend: 05-05 longer due to Playwright baseline generation for 141 PNG files
+- Last 5 plans: 05-02 (6m), 05-03 (6m), 05-04 (0m), 05-05 (53m), 06-01 (5m)
+- Trend: 06-01 fast — CLI scaffold with data copy from existing mcp-server
 
 *Updated after each plan completion*
+| Phase 06-differentiators-automation P01 | 5 | 2 tasks | 89 files |
 
 ## Accumulated Context
 
@@ -103,6 +105,9 @@ Recent decisions affecting current work:
 - 05-05: Section helper component generates data-testid from single template — 46 testids in DOM from 1 template line (grep count in source will show 1, not 46)
 - 05-05: Playwright fullPage screenshot crashes Chromium on very long pages — use viewport-only screenshot for showcase page baseline
 - 05-05: Playwright Node API (chromium.launch()) faster than CLI for bulk baseline generation — bypasses webServer startup overhead
+- [Phase 06-differentiators-automation]: CLI package is independent git repo (sibling to mcp-server); dist/ committed for zero-build reliability
+- [Phase 06-differentiators-automation]: Data bundled inside CLI package (src/data/) not external path — works after npx install
+- [Phase 06-differentiators-automation]: CSS injection idempotency via /* TABLER: inserted by shadcn-tabler migrate */ comment marker
 
 ### Pending Todos
 
@@ -119,6 +124,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 05-05-PLAN.md. Playwright visual regression configured. Showcase page renders all 46 components. 141 baseline PNGs at 3 viewports. Phase 5 COMPLETE.
-Resume file: .planning/phases/05-complete-component-coverage/05-05-SUMMARY.md
-Next action: Begin Phase 6 (next phase in roadmap)
+Stopped at: Completed 06-01-PLAN.md. shadcn-tabler migrate subcommand functional. CLI package at shadcn-tabler-cli/. Phase 6 Plan 1 COMPLETE.
+Resume file: .planning/phases/06-differentiators-automation/06-01-SUMMARY.md
+Next action: Begin Phase 6 Plan 02 (diff subcommand)

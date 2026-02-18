@@ -58,6 +58,6 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://localhost:3210',
     reuseExistingServer: true,
-    timeout: 60000,
+    timeout: 120000,
   },
 })

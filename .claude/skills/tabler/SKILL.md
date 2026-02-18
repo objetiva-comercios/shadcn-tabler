@@ -40,6 +40,14 @@ Call `query-aesthetic` with the component name.
 - Status **INFERRED**: use as guidance and also apply universal patterns from `references/universal-patterns.md`
 - **Error / not found**: skip to universal patterns
 
+### Step 1b: Resolve Tokens (OPTIONAL)
+
+If the transformation involves a token question (e.g., "what Tailwind class does `--tabler-border-radius-md` map to?"), call `map-tokens` with the Tabler CSS variable name.
+
+- Use `map-tokens` for on-demand, single-token resolution during a transformation
+- Use `references/token-mapping.md` for offline bulk lookup or when MCP is unavailable
+- Do NOT call `map-tokens` for every transformation — only when a specific token mapping is unclear
+
 ### Step 2: Transform Source (MANDATORY)
 
 Call `transform-component` with the component name. The response returns the transformed source code.
@@ -77,7 +85,7 @@ Then grep the component file for remaining un-transformed patterns:
 - `shadow-md` in cards or containers
 - `bg-transparent` in form controls (inputs, selects, textareas)
 
-**CRITICAL: NEVER skip MCP queries.** Always call `query-aesthetic` and `transform-component` — the MCP data is authoritative. Do not rely on built-in knowledge of what transformations should be. The MCP tools exist precisely because component transformations are specific, Phase 2 verified, and not to be guessed.
+**CRITICAL: NEVER skip MCP queries.** Always call `query-aesthetic` and `transform-component` — and `map-tokens` when resolving specific token questions — the MCP data is authoritative. Do not rely on built-in knowledge of what transformations should be. The MCP tools exist precisely because component transformations are specific, Phase 2 verified, and not to be guessed.
 
 ## Edge Cases
 
@@ -140,7 +148,7 @@ In batch mode, always re-transform all found components — no skip logic for al
 
 Load these files on demand when specific lookup is needed:
 
-- **`references/token-mapping.md`** — Complete Tabler→shadcn token tables (border radius, shadows, spacing, typography, colors). Read when resolving a specific token question during transformation.
+- **`references/token-mapping.md`** — Complete Tabler→shadcn token tables (border radius, shadows, spacing, typography, colors). Read for bulk token lookup or when MCP is unavailable. For single-token resolution during a transformation, call `map-tokens` instead.
 
 - **`references/transformation-patterns.md`** — Phase 2 confirmed before/after examples for the 10 core components (Button, Input, Card, Badge, Alert, Textarea, Table, Dialog, Select, Dropdown Menu). Read when checking established patterns for a known component.
 

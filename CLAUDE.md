@@ -6,7 +6,7 @@ This project transforms shadcn/ui components to match Tabler UI's visual aesthet
 
 When working with any file in `components/ui/`, automatically apply Tabler styling:
 
-1. **Always query the MCP server** before transforming — call `query-aesthetic` and `transform-component` from the `shadcn-tabler-mcp` server
+1. **Always query the MCP server** before transforming — call `query-aesthetic`, `transform-component`, and `map-tokens` from the `shadcn-tabler-mcp` server
 2. **Use the `/tabler` skill** for the complete transformation workflow
 3. **Never modify component APIs** — only change visual classes (border-radius, heights, shadows, backgrounds)
 4. **Keep summaries concise** — one line per change, not verbose diffs
@@ -21,6 +21,8 @@ When working with any file in `components/ui/`, automatically apply Tabler styli
 ## MCP Server
 
 This project uses the `shadcn-tabler-mcp` MCP server (configured in `.mcp.json`). Always call its tools — never rely on built-in knowledge for transformation specifics.
+
+- `map-tokens` converts Tabler CSS variable names to Tailwind utility classes (use for token questions during transformation)
 
 ## Skill Reference
 

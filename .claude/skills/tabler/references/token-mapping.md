@@ -2,6 +2,8 @@
 
 Complete reference for Tabler design tokens mapped to shadcn CSS variables and Tailwind utility classes. Source of truth: `app/globals.css` (3-layer variable system).
 
+**MCP alternative:** For single-token resolution during a transformation, call `map-tokens` from the `shadcn-tabler-mcp` server instead of reading this file. This file is for offline bulk lookup or when MCP is unavailable.
+
 ## Border Radius
 
 | Tabler Primitive | shadcn Alias | Value | Tailwind Class |

@@ -14,20 +14,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { ColumnDef } from "@tanstack/react-table";
 import { DollarSign, TrendingUp, BarChart3 } from "lucide-react";
 
-import { monthlyRevenue } from "@/lib/mock-data/revenue";
+import { monthlyRevenue, RevenueDataPoint } from "@/lib/mock-data/revenue";
 import { BreadcrumbNav } from "@/components/dashboard/breadcrumb-nav";
 import { StatCard } from "@/components/dashboard/stat-card";
+import { DataTable } from "@/components/dashboard/data-table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 // --- Derived stats ---
 const totalRevenue = monthlyRevenue.reduce((sum, d) => sum + d.revenue, 0);
@@ -53,6 +47,60 @@ const tooltipStyle = {
   fontSize: "12px",
 };
 
+// --- Revenue table columns (Tabler card+table pattern) ---
+const revenueColumns: ColumnDef<RevenueDataPoint>[] = [
+  {
+    accessorKey: "month",
+    header: "Month",
+    enableSorting: true,
+    cell: ({ row }) => (
+      <span className="font-medium">{row.getValue("month")}</span>
+    ),
+  },
+  {
+    accessorKey: "revenue",
+    header: "Revenue",
+    enableSorting: true,
+    cell: ({ row }) => (
+      <div className="text-right">
+        {formatCurrency(row.getValue<number>("revenue"))}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "users",
+    header: "Users",
+    enableSorting: true,
+    cell: ({ row }) => (
+      <div className="text-right">
+        {row.getValue<number>("users").toLocaleString()}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "subscriptions",
+    header: "Subscriptions",
+    enableSorting: true,
+    cell: ({ row }) => (
+      <div className="text-right">
+        {row.getValue<number>("subscriptions").toLocaleString()}
+      </div>
+    ),
+  },
+  {
+    id: "mrrPerUser",
+    header: "MRR / User",
+    enableSorting: false,
+    cell: ({ row }) => {
+      const revenue = row.getValue<number>("revenue");
+      const users = row.getValue<number>("users");
+      return (
+        <div className="text-right">{formatCurrency(revenue / users)}</div>
+      );
+    },
+  },
+];
+
 export default function RevenuePage() {
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -71,27 +119,30 @@ export default function RevenuePage() {
       </div>
 
       {/* Top stat cards */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           title="Total Revenue"
           value={formatCurrency(totalRevenue)}
-          trend={`${totalUsers.toLocaleString()} users`}
+          trendValue="+47.2%"
           trendUp={true}
           icon={DollarSign}
+          description={`${totalUsers.toLocaleString()} users contributing`}
         />
         <StatCard
           title="Average MRR"
           value={formatCurrency(averageMRR)}
-          trend={`${totalSubs.toLocaleString()} subscriptions`}
+          trendValue="+8.3%"
           trendUp={true}
           icon={BarChart3}
+          description={`${totalSubs.toLocaleString()} subscriptions`}
         />
         <StatCard
           title="Growth Rate"
           value={`+${growthRate.toFixed(1)}%`}
-          trend="Jan → Dec 2025"
+          trendValue="Jan → Dec"
           trendUp={true}
           icon={TrendingUp}
+          description="Year over year growth"
         />
       </div>
 
@@ -164,7 +215,7 @@ export default function RevenuePage() {
       </Card>
 
       {/* 2-column chart grid */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* AreaChart: MRR */}
         <Card>
           <CardHeader>
@@ -269,66 +320,14 @@ export default function RevenuePage() {
         </Card>
       </div>
 
-      {/* Revenue breakdown table */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-sm font-medium">Revenue Breakdown</CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Month</TableHead>
-                <TableHead className="text-right">Revenue</TableHead>
-                <TableHead className="text-right">Users</TableHead>
-                <TableHead className="text-right">Subscriptions</TableHead>
-                <TableHead className="text-right">MRR / User</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {monthlyRevenue.map((row) => (
-                <TableRow key={row.month}>
-                  <TableCell className="font-medium">{row.month}</TableCell>
-                  <TableCell className="text-right">
-                    {formatCurrency(row.revenue)}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {row.users.toLocaleString()}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {row.subscriptions.toLocaleString()}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {formatCurrency(row.revenue / row.users)}
-                  </TableCell>
-                </TableRow>
-              ))}
-              {/* Totals row */}
-              <TableRow className="border-t-2 font-semibold bg-muted/30">
-                <TableCell>Totals / Averages</TableCell>
-                <TableCell className="text-right">
-                  {formatCurrency(totalRevenue)}
-                </TableCell>
-                <TableCell className="text-right">
-                  {Math.round(
-                    monthlyRevenue.reduce((s, d) => s + d.users, 0) /
-                      monthlyRevenue.length
-                  ).toLocaleString()}{" "}
-                  avg
-                </TableCell>
-                <TableCell className="text-right">
-                  {monthlyRevenue
-                    .reduce((s, d) => s + d.subscriptions, 0)
-                    .toLocaleString()}
-                </TableCell>
-                <TableCell className="text-right">
-                  {formatCurrency(averageMRR / (totalUsers / monthlyRevenue.length))}
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+      {/* Revenue breakdown — Tabler "Invoices" card pattern: title + toolbar + table + pagination */}
+      <DataTable
+        columns={revenueColumns}
+        data={monthlyRevenue}
+        searchKey="month"
+        searchPlaceholder="Search months..."
+        title="Revenue Breakdown"
+      />
     </div>
   );
 }

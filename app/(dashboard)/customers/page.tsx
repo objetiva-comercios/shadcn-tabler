@@ -140,6 +140,7 @@ export default function CustomersPage() {
         data={customers}
         searchKey="name"
         searchPlaceholder="Search customers..."
+        title="Customers"
       />
     </div>
   );

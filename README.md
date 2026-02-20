@@ -1,181 +1,224 @@
 # shadcn-tabler
 
-Transforma todos los componentes de [shadcn/ui](https://ui.shadcn.com/) para que luzcan visualmente identicos a [Tabler UI](https://tabler.io/) — mismos colores, tipografia, espaciado, bordes y sombras — mientras se mantiene la funcionalidad y API completa de shadcn.
+Transform all [shadcn/ui](https://ui.shadcn.com/) components to look identical to [Tabler UI](https://tabler.io/) — same colors, typography, spacing, borders, and shadows — while keeping full shadcn functionality and API intact.
 
-## Demo
+## What is this?
 
-| Pagina | Ruta | Descripcion |
-|--------|------|-------------|
-| **Pagina principal** | `/` | Validacion visual de tokens de diseno: tipografia, colores, botones, inputs, tablas, cards, alerts, dialogs, selects, dropdowns |
-| **Component Showcase** | `/showcase` | 46 familias de componentes shadcn transformados con estetica Tabler — baseline para regresion visual |
-| **Admin Dashboard** | `/overview` | Dashboard "Metrix" con sidebar, navbar, stat cards, graficos Recharts, feed de actividad |
-| **Customers** | `/customers` | Tabla interactiva TanStack Table con sorting, filtrado, paginacion y seleccion de filas |
-| **Revenue** | `/revenue` | Pagina de analitica con 3 graficos (linea, area, barras) y tabla de desglose mensual |
-| **Settings** | `/settings` | Formularios validados con React Hook Form + Zod, switches, checkboxes y zona de peligro |
+A complete toolkit for developers who want shadcn's composability with Tabler's polished admin look. Instead of choosing between two UI systems, you get the best of both: Radix-powered accessible components styled with Tabler's clean aesthetic.
 
-## Stack Tecnologico
+The project provides:
 
-- **Framework**: [Next.js 16](https://nextjs.org/) con App Router y TypeScript
-- **Componentes UI**: [shadcn/ui](https://ui.shadcn.com/) (59 componentes transformados)
-- **Estilos**: [Tailwind CSS v4](https://tailwindcss.com/) con sistema de variables CSS de 3 capas
-- **Estetica**: [Tabler UI v1.4](https://tabler.io/) — tokens de diseno extraidos del codigo fuente
-- **Graficos**: [Recharts](https://recharts.org/)
-- **Tablas**: [TanStack Table v8](https://tanstack.com/table)
-- **Formularios**: [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
-- **Fuente**: [Inter](https://rsms.me/inter/) via `next/font` (pesos 300-700)
-- **Tema**: Light/Dark con [next-themes](https://github.com/pacocoursey/next-themes)
-- **Testing Visual**: [Playwright](https://playwright.dev/)
+- **CSS Theme System** — 3-layer variable mapping that bridges Tabler design tokens to shadcn
+- **59 Transformed Components** — every shadcn component restyled to match Tabler pixel-for-pixel
+- **MCP Server** — 3 automated tools + 65 resources for AI-assisted transformations
+- **Claude Code Skill** — behavioral directives that guide component transformation workflows
+- **CLI Toolkit** — migrate entire projects, generate docs, run visual diffs
+- **Admin Dashboard Demo** — 4-page Next.js admin proving it all works together
 
-## Inicio Rapido
+## Quick Start
 
 ```bash
-# Clonar el repositorio
+# Clone
 git clone https://github.com/objetiva-comercios/shadcn-tabler.git
 cd shadcn-tabler
 
-# Instalar dependencias
+# Install
 npm install
 
-# Iniciar servidor de desarrollo
+# Run
 npm run dev
 ```
 
-Abrir [http://localhost:3210](http://localhost:3210) en el navegador.
+Open [http://localhost:3210](http://localhost:3210) in your browser.
 
-## Scripts Disponibles
+## Usage
 
-| Comando | Descripcion |
-|---------|-------------|
-| `npm run dev` | Servidor de desarrollo en puerto 3210 |
-| `npm run build` | Build de produccion |
-| `npm start` | Servidor de produccion |
-| `npm run lint` | Linting con ESLint |
+### As a reference project
 
-## Sistema de Temas CSS (3 Capas)
+Browse the demo pages to see Tabler-styled shadcn components in action:
 
-El nucleo del proyecto es un sistema de variables CSS de 3 capas que traduce los tokens de diseno de Tabler al formato que espera shadcn:
+| Page | Route | Description |
+|------|-------|-------------|
+| **Home** | `/` | Visual token validation — typography, colors, buttons, inputs, tables, cards |
+| **Component Showcase** | `/showcase` | All 46 installable component families rendered for visual regression |
+| **Dashboard** | `/overview` | Admin with stat cards, Recharts charts, activity feed |
+| **Customers** | `/customers` | TanStack Table with sorting, filtering, pagination, row selection |
+| **Revenue** | `/revenue` | Analytics with 3 chart types and monthly breakdown table |
+| **Settings** | `/settings` | React Hook Form + Zod validated forms, switches, danger zone |
 
-```
-Capa 1: Primitivos Tabler        --tabler-primary: #066fd1
-            |
-Capa 2: Significados Semanticos   --interactive-default: var(--tabler-primary)
-            |
-Capa 3: Aliases shadcn           --primary: var(--interactive-default)
-```
+### As a migration tool
 
-### Capa 1 — Primitivos Tabler (`--tabler-*`)
-Valores crudos extraidos del codigo fuente de Tabler: colores, tipografia, espaciado, bordes, sombras.
-
-### Capa 2 — Significados Semanticos (`--surface-*`, `--text-*`, `--interactive-*`)
-Tokens basados en intencion: superficie de pagina, texto primario, color interactivo, borde, etc.
-
-### Capa 3 — Aliases shadcn (`--background`, `--primary`, `--card`, etc.)
-Variables compatibles con shadcn que los componentes ya esperan. Light y dark mode se manejan aqui.
-
-## Transformaciones de Componentes
-
-Todos los 59 componentes de shadcn/ui estan transformados. Patrones principales:
-
-| Propiedad | shadcn Original | Tabler |
-|-----------|----------------|--------|
-| Border radius (cards) | `rounded-xl` (12px) | `rounded-lg` (8px) |
-| Border radius (botones) | `rounded-md` (6px) | `rounded-md` (6px) |
-| Border radius (inputs) | `rounded-md` (6px) | `rounded-md` (6px) |
-| Altura botones | `h-10` (40px) | `h-9` (36px) |
-| Altura inputs | `h-10` (40px) | `h-9` (36px) |
-| Sombras | `shadow-sm` | `shadow` (Tabler sutil) |
-| Fondo inputs | `bg-transparent` | `bg-white` / `dark:bg-input` |
-| Padding cards | `px-6` (24px) | `px-5` (20px) |
-| Tabla headers | normal | `uppercase text-xs tracking-wide text-muted-foreground bg-muted/30` |
-| Tabla celdas | `p-2` (8px) | `px-5 py-3` (20px/12px) |
-| Texto body | gray-900 | gray-700 con `letter-spacing: -0.011em` |
-
-## MCP Server
-
-El proyecto incluye un servidor MCP (Model Context Protocol) que automatiza las transformaciones:
-
-### Herramientas disponibles
-
-| Herramienta | Descripcion |
-|-------------|-------------|
-| `transform-component` | Aplica transformacion Tabler a un componente shadcn |
-| `query-aesthetic` | Retorna la especificacion completa de transformacion para un componente |
-| `map-tokens` | Convierte una variable CSS de Tabler a su clase Tailwind equivalente |
-
-### Configuracion
-
-El servidor MCP se configura en `.mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "shadcn-tabler-mcp": {
-      "command": "node",
-      "args": ["ruta/al/mcp-server/dist/index.js"]
-    }
-  }
-}
-```
-
-## Claude Code Skill
-
-Incluye un skill para Claude Code (`.claude/skills/tabler/SKILL.md`) que guia la transformacion de componentes usando el servidor MCP y los patrones documentados.
-
-### Uso
-
-Cuando se trabaja con archivos en `components/ui/`, el skill se activa automaticamente y:
-
-1. Consulta el servidor MCP antes de transformar
-2. Aplica las clases CSS correctas segun el tipo de componente
-3. Mantiene la API del componente intacta
-4. Solo modifica clases visuales (border-radius, alturas, sombras, fondos)
-
-## CLI (`shadcn-tabler`)
-
-Herramienta de linea de comandos para automatizar migraciones:
+Transform an existing shadcn project:
 
 ```bash
-# Migrar un proyecto shadcn existente
-npx shadcn-tabler migrate --project ./mi-proyecto
+# Migrate all shadcn components in a project
+npx shadcn-tabler migrate --project ./my-project
 
-# Generar documentacion de componentes
+# Generate component documentation
 npx shadcn-tabler docs --output ./docs
 
-# Comparacion visual (antes/despues)
+# Visual before/after comparison
 npx shadcn-tabler diff --url http://localhost:3000
 ```
 
-## Estructura del Proyecto
+### As an AI-assisted workflow (Claude Code)
+
+1. Install the MCP server (configured via `.mcp.json`)
+2. The Claude Code Skill auto-activates when editing files in `components/ui/`
+3. AI queries transformation rules from the MCP server and applies Tabler styling
+
+```
+# Available MCP tools:
+transform-component  — Apply Tabler transformation to a shadcn component
+query-aesthetic      — Get the full transformation spec for a component
+map-tokens           — Convert a Tabler CSS variable to its Tailwind class
+```
+
+## Architecture
+
+### 3-Layer CSS Variable System
+
+The core innovation. Three layers bridge Tabler's Bootstrap-based design system to shadcn's Tailwind CSS variables:
+
+```
+Layer 1: Tabler Primitives       --tabler-primary: #066fd1
+             ↓
+Layer 2: Semantic Meanings        --interactive-default: var(--tabler-primary)
+             ↓
+Layer 3: shadcn Aliases           --primary: var(--interactive-default)
+```
+
+- **Layer 1** (`--tabler-*`) — Raw values extracted from Tabler source: colors, fonts, spacing, borders, shadows
+- **Layer 2** (`--surface-*`, `--text-*`, `--interactive-*`) — Intent-based tokens: page surface, primary text, interactive color
+- **Layer 3** (`--background`, `--primary`, `--card`, etc.) — shadcn-compatible variables consumed by components. Light/dark handled here
+
+### Transformation Patterns
+
+All 59 shadcn components are restyled. Key changes:
+
+| Property | shadcn Default | Tabler Style |
+|----------|---------------|--------------|
+| Card border-radius | `rounded-xl` (12px) | `rounded-lg` (8px) |
+| Button/input height | `h-10` (40px) | `h-9` (36px) |
+| Shadows | `shadow-sm` | `shadow` (Tabler subtle) |
+| Input background | `bg-transparent` | `bg-white` / `dark:bg-input` |
+| Card padding | `px-6` (24px) | `px-5` (20px) |
+| Table headers | Normal text | `uppercase text-xs tracking-wide text-muted-foreground bg-muted/30` |
+| Table cells | `p-2` (8px) | `px-5 py-3` (20px/12px) |
+| Body text | gray-900 | gray-700 with `letter-spacing: -0.011em` |
+
+### Component API
+
+No component APIs are modified. All original shadcn props, variants, and accessibility features remain intact. Only visual classes change.
+
+## Tech Stack
+
+| Category | Technology |
+|----------|-----------|
+| Framework | [Next.js 16](https://nextjs.org/) with App Router, TypeScript |
+| Components | [shadcn/ui](https://ui.shadcn.com/) — 59 transformed components |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com/) with `@theme inline` |
+| Design Source | [Tabler UI v1.4](https://tabler.io/) design tokens |
+| Charts | [Recharts](https://recharts.org/) |
+| Tables | [TanStack Table v8](https://tanstack.com/table) |
+| Forms | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) |
+| Font | [Inter](https://rsms.me/inter/) via `next/font` (weights 300-700) |
+| Theme | Light/Dark with [next-themes](https://github.com/pacocoursey/next-themes) |
+| Visual Testing | [Playwright](https://playwright.dev/) — 141 baselines across 3 viewports |
+
+## Project Structure
 
 ```
 shadcn-tabler/
 ├── app/
-│   ├── (dashboard)/          # Grupo de rutas del admin dashboard
-│   │   ├── layout.tsx        # Shell: sidebar + navbar
-│   │   ├── overview/         # Stat cards, graficos, actividad
-│   │   ├── customers/        # Tabla TanStack Table
-│   │   ├── revenue/          # Graficos y desglose
-│   │   └── settings/         # Formularios React Hook Form + Zod
-│   ├── showcase/             # 46 componentes para regresion visual
-│   ├── layout.tsx            # Root layout (Inter font, ThemeProvider)
-│   ├── globals.css           # Sistema CSS de 3 capas
-│   └── page.tsx              # Pagina principal con demos
+│   ├── globals.css               # 3-layer CSS variable system (Tabler → semantic → shadcn)
+│   ├── layout.tsx                # Root layout (Inter font, ThemeProvider, FOUC prevention)
+│   ├── page.tsx                  # Visual token validation page
+│   ├── (dashboard)/              # Admin dashboard route group
+│   │   ├── layout.tsx            # Dashboard shell (sidebar + navbar)
+│   │   ├── overview/page.tsx     # Stat cards, charts, activity feed
+│   │   ├── customers/page.tsx    # TanStack Table with sorting/filtering/pagination
+│   │   ├── revenue/page.tsx      # Analytics charts + breakdown table
+│   │   └── settings/page.tsx     # React Hook Form + Zod validated forms
+│   └── showcase/                 # Component showcase for visual regression
+│       ├── page.tsx              # 46 component families rendered
+│       └── layout.tsx            # Vanilla mode toggle (CSS variable override)
 ├── components/
-│   ├── ui/                   # 59 componentes shadcn transformados
-│   ├── dashboard/            # Componentes del admin (sidebar, navbar, etc.)
-│   └── theme-toggle.tsx      # Switch light/dark
+│   ├── ui/                       # 59 shadcn components with Tabler aesthetic
+│   ├── dashboard/                # Admin-specific components
+│   │   ├── app-sidebar.tsx       # Sidebar navigation with SidebarProvider
+│   │   ├── dashboard-navbar.tsx  # Top navbar with theme toggle
+│   │   ├── breadcrumb-nav.tsx    # Dynamic breadcrumbs
+│   │   ├── data-table.tsx        # Reusable DataTable (TanStack + shadcn Table)
+│   │   └── stat-card.tsx         # Metric card with trend badges
+│   └── theme-toggle.tsx          # Light/dark mode switch
 ├── lib/
-│   └── mock-data/            # Datos de ejemplo (customers, revenue, activity)
+│   ├── utils.ts                  # cn() utility (clsx + tailwind-merge)
+│   ├── tokens/                   # Design token extraction
+│   │   ├── tabler-extract.json   # All Tabler tokens extracted from source
+│   │   ├── mapping-table.md      # Complete Tabler → shadcn variable mapping
+│   │   └── extract-tabler-tokens.cjs  # Token extraction script
+│   └── mock-data/                # Demo data
+│       ├── customers.ts          # Customer records for table demo
+│       ├── revenue.ts            # Monthly revenue for chart demo
+│       └── activity.ts           # Activity feed entries
 ├── .claude/
-│   └── skills/tabler/        # Skill de Claude Code
-└── postcss.config.mjs        # Configuracion Tailwind v4
+│   └── skills/tabler/            # Claude Code Skill
+│       ├── SKILL.md              # Transformation workflow + MCP integration
+│       └── references/           # Detailed transformation docs
+│           ├── token-mapping.md          # CSS variable mapping reference
+│           ├── transformation-patterns.md # Per-component transformation rules
+│           └── universal-patterns.md     # Fallback rules for unlisted components
+├── tests/
+│   └── visual/
+│       ├── components.spec.ts    # Playwright visual regression tests
+│       └── components.spec.ts-snapshots/  # 141 baseline PNGs (3 viewports)
+├── CLAUDE.md                     # Project-level AI directives (auto-activate Tabler styling)
+├── .mcp.json                     # MCP server configuration
+├── playwright.config.ts          # Visual regression test config
+├── postcss.config.mjs            # Tailwind v4 PostCSS setup
+├── tsconfig.json                 # TypeScript configuration
+└── package.json                  # Dependencies and scripts
 ```
 
-## Requisitos
+## Features
+
+### Transformed Components (59)
+
+Every shadcn/ui component is restyled:
+
+**Form Controls** — Button, Input, Textarea, Select, Checkbox, Radio Group, Switch, Slider, Toggle, Toggle Group, Calendar, Input OTP, Form, Label
+
+**Data Display** — Table, Card, Badge, Avatar, Aspect Ratio, Carousel, Chart, Progress, Separator, Skeleton
+
+**Feedback** — Alert, Alert Dialog, Dialog, Drawer, Sheet, Sonner (Toast), Tooltip, Hover Card, Popover
+
+**Navigation** — Breadcrumb, Command, Context Menu, Dropdown Menu, Menubar, Navigation Menu, Pagination, Sidebar, Tabs
+
+**Layout** — Accordion, Collapsible, Resizable Panel, Scroll Area
+
+### Visual Regression Testing
+
+141 Playwright screenshot baselines across 3 viewports (desktop 1280px, tablet 768px, mobile 576px). The showcase page at `/showcase` renders all component families with `data-testid` attributes for isolated per-component screenshots.
+
+### Theme Switching
+
+Light and dark modes with FOUC prevention (inline script reads localStorage before React hydration). All 59 components support both themes via the CSS variable system — no `dark:` prefixes needed in component code.
+
+## Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server on port 3210 |
+| `npm run build` | Production build |
+| `npm start` | Production server |
+| `npm run lint` | ESLint check |
+
+## Requirements
 
 - Node.js 18+
 - npm 9+
 
-## Licencia
+## License
 
 MIT

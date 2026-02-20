@@ -35,128 +35,129 @@ The theming system uses a 3-layer architecture to maintain separation of concern
 
 | Layer 1 (Tabler Primitive) | Layer 2 (Semantic) | Layer 3 (shadcn Alias) | Value (Light) | Value (Dark) |
 |---|---|---|---|---|
-| `--tabler-primary` | `--interactive-primary` | `--primary` | #066fd1 | #066fd1 |
-| `--tabler-primary` | - | `--primary-foreground` | #ffffff | #ffffff |
-| `--tabler-danger` | `--interactive-danger` | `--destructive` | #d63939 | #d63939 |
-| `--tabler-danger` | - | `--destructive-foreground` | #ffffff | #ffffff |
-| `--tabler-success` | `--interactive-success` | - | #2fb344 | #2fb344 |
-| `--tabler-warning` | `--interactive-warning` | - | #f76707 | #f76707 |
-| `--tabler-info` | `--interactive-info` | - | #4299e1 | #4299e1 |
-| `--tabler-secondary` | - | `--secondary` | #e9ecef | #1f2937 (dark) |
-| `--tabler-secondary` | - | `--secondary-foreground` | #1f2937 | #f9fafb (dark) |
+| `--tabler-primary` #066fd1 | `--interactive-primary` | `--primary` | #066fd1 | #066fd1 |
+| `--tabler-white` #ffffff | `--text-on-primary` | `--primary-foreground` | #ffffff | #ffffff |
+| `--tabler-danger` #d63939 | `--interactive-danger` | `--destructive` | #d63939 | #d63939 |
+| `--tabler-white` #ffffff | `--text-on-danger` | `--destructive-foreground` | #ffffff | #ffffff |
+| `--tabler-success` #2fb344 | `--interactive-success` | - | #2fb344 | #2fb344 |
+| `--tabler-warning` #f59f00 | `--interactive-warning` | - | #f59f00 | #f59f00 |
+| `--tabler-info` #4299e1 | `--interactive-info` | - | #4299e1 | #4299e1 |
 
 ### Colors - Surfaces
 
 | Layer 1 (Tabler Primitive) | Layer 2 (Semantic) | Layer 3 (shadcn Alias) | Value (Light) | Value (Dark) |
 |---|---|---|---|---|
-| `--tabler-gray-50` | `--surface-page` | `--background` | #f9fafb | #030712 (dark) |
-| `--tabler-gray-900` | `--text-primary` | `--foreground` | #1f2937 | #f3f4f6 (dark) |
-| `--tabler-white` | `--surface-card` | `--card` | #ffffff | #111827 (dark) |
-| `--tabler-gray-900` | `--text-primary` | `--card-foreground` | #1f2937 | #f3f4f6 (dark) |
-| `--tabler-white` | `--surface-elevated` | `--popover` | #ffffff | #111827 (dark) |
-| `--tabler-gray-900` | `--text-primary` | `--popover-foreground` | #1f2937 | #f3f4f6 (dark) |
-| `--tabler-gray-100` | `--surface-input` | `--input` | #f3f4f6 | #1f2937 (dark) |
-| `--tabler-gray-200` | `--surface-hover` | `--accent` | #e5e7eb | #374151 (dark) |
-| `--tabler-gray-900` | `--text-primary` | `--accent-foreground` | #1f2937 | #f3f4f6 (dark) |
-| `--tabler-gray-200` | `--surface-secondary` | `--muted` | #e5e7eb | #374151 (dark) |
-| `--tabler-gray-600` | `--text-secondary` | `--muted-foreground` | #4b5563 | #9ca3af (dark) |
+| `--tabler-gray-50` | `--surface-page` | `--background` | #f9fafb | #030712 |
+| `--tabler-gray-900` | `--text-primary` | `--foreground` | #111827 | #e5e7eb |
+| `--tabler-white` | `--surface-card` | `--card` | #ffffff | #111827 |
+| `--tabler-gray-900` | `--text-primary` | `--card-foreground` | #111827 | #e5e7eb |
+| `--tabler-white` | `--surface-elevated` | `--popover` | #ffffff | #111827 |
+| `--tabler-gray-900` | `--text-primary` | `--popover-foreground` | #111827 | #e5e7eb |
+| `--tabler-gray-100` | `--surface-secondary` | `--secondary` | #f3f4f6 | #1f2937 |
+| `--tabler-gray-900` | `--text-primary` | `--secondary-foreground` | #111827 | #e5e7eb |
+| `--tabler-gray-100` | `--surface-secondary` | `--muted` | #f3f4f6 | #1f2937 |
+| `--tabler-gray-500` | `--text-secondary` | `--muted-foreground` | #6b7280 | #9ca3af |
+| `--tabler-gray-100` | `--surface-hover` | `--accent` | #f3f4f6 | #1f2937 |
+| `--tabler-gray-900` | `--text-primary` | `--accent-foreground` | #111827 | #e5e7eb |
+| `--tabler-gray-200` | `--border-default` | `--border` | #e5e7eb | #374151 |
+| `--tabler-gray-200` | `--border-default` | `--input` | #e5e7eb | #374151 |
+| `--tabler-primary` | `--interactive-primary` | `--ring` | #066fd1 | #066fd1 |
+
+**Note:** `--input` in shadcn is used for input *border* color, not input background. Input background comes from `bg-transparent` (inherits page background).
 
 ### Colors - Text
 
 | Layer 1 (Tabler Primitive) | Layer 2 (Semantic) | Layer 3 (shadcn Alias) | Value (Light) | Value (Dark) |
 |---|---|---|---|---|
-| `--tabler-gray-900` | `--text-primary` | `--foreground` | #1f2937 | #f3f4f6 (dark) |
-| `--tabler-gray-600` | `--text-secondary` | `--muted-foreground` | #4b5563 | #9ca3af (dark) |
-| `--tabler-gray-500` | `--text-muted` | - | #6b7280 | #6b7280 |
-| `--tabler-white` | `--text-on-primary` | - | #ffffff | #ffffff |
+| `--tabler-gray-900` | `--text-primary` | `--foreground` | #111827 | #e5e7eb |
+| `--tabler-gray-500` | `--text-secondary` | `--muted-foreground` | #6b7280 | #9ca3af |
+| `--tabler-gray-400` | `--text-muted` | - | #9ca3af | #9ca3af |
+| `--tabler-white` | `--text-on-primary` | `--primary-foreground` | #ffffff | #ffffff |
 | `--tabler-white` | `--text-on-success` | - | #ffffff | #ffffff |
-| `--tabler-white` | `--text-on-danger` | - | #ffffff | #ffffff |
+| `--tabler-white` | `--text-on-danger` | `--destructive-foreground` | #ffffff | #ffffff |
 | `--tabler-white` | `--text-on-warning` | - | #ffffff | #ffffff |
-| `--tabler-gray-100` | `--text-on-dark` | - | #f3f4f6 | #f3f4f6 |
+| `--tabler-white` | `--text-on-dark` | - | #ffffff | #ffffff |
 
 ### Colors - Borders
 
 | Layer 1 (Tabler Primitive) | Layer 2 (Semantic) | Layer 3 (shadcn Alias) | Value (Light) | Value (Dark) |
 |---|---|---|---|---|
-| `--tabler-gray-300` | `--border-default` | `--border` | #d1d5db | #374151 (dark) |
-| `--tabler-gray-200` | `--border-subtle` | - | #e5e7eb | #1f2937 (dark) |
-| `--tabler-gray-400` | `--border-strong` | - | #9ca3af | #4b5563 (dark) |
-| `--tabler-gray-600` | `--border-on-dark` | - | #4b5563 | #4b5563 |
-| `--tabler-primary` | - | `--ring` | #066fd1 | #066fd1 |
+| `--tabler-gray-200` | `--border-default` | `--border`, `--input` | #e5e7eb | #374151 |
+| `--tabler-gray-100` | `--border-subtle` | - | #f3f4f6 | #1f2937 |
+| `--tabler-gray-300` | `--border-strong` | - | #d1d5db | #4b5563 |
+| `--tabler-gray-700` | `--border-on-dark` | - | #374151 | #374151 |
+| `--tabler-primary` | `--interactive-primary` | `--ring` | #066fd1 | #066fd1 |
 
 ### Colors - Extended Palette (Layer 1 only)
 
-Tabler provides 12 extended color families. These are available as Layer 1 primitives only.
+Tabler provides 12 extended color families as Layer 1 primitives.
 
-| Color Family | Shades Available | Example Usage |
+| Variable | Value | Usage |
 |---|---|---|
-| Blue | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-blue-500`: #4299e1 |
-| Azure | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-azure-500`: #45aaf2 |
-| Indigo | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-indigo-500`: #6574cd |
-| Purple | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-purple-500`: #a55eea |
-| Pink | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-pink-500`: #ec4899 |
-| Red | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-red-500`: #ef4444 |
-| Orange | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-orange-500`: #f76707 |
-| Yellow | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-yellow-500`: #f59f00 |
-| Lime | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-lime-500`: #74b816 |
-| Green | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-green-500`: #2fb344 |
-| Teal | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-teal-500`: #0ca678 |
-| Cyan | 100, 200, 300, 400, 500, 600, 700, 800, 900 | `--tabler-cyan-500`: #17a2b8 |
+| `--tabler-blue` | #066fd1 | Primary brand blue |
+| `--tabler-azure` | #4299e1 | Info, lighter blue |
+| `--tabler-indigo` | #4263eb | Accent |
+| `--tabler-purple` | #ae3ec9 | Charts, badges |
+| `--tabler-pink` | #d6336c | Charts, badges |
+| `--tabler-red` | #d63939 | Danger/destructive |
+| `--tabler-orange` | #f76707 | Charts, accents |
+| `--tabler-yellow` | #f59f00 | Warning |
+| `--tabler-lime` | #74b816 | Status indicators |
+| `--tabler-green` | #2fb344 | Success |
+| `--tabler-teal` | #0ca678 | Status indicators |
+| `--tabler-cyan` | #17a2b8 | Status indicators |
 
 ### Colors - Grayscale (Layer 1 only)
 
 | Variable | Value | Notes |
 |---|---|---|
-| `--tabler-gray-50` | #f9fafb | Lightest |
-| `--tabler-gray-100` | #f3f4f6 | |
-| `--tabler-gray-200` | #e5e7eb | |
-| `--tabler-gray-300` | #d1d5db | |
-| `--tabler-gray-400` | #9ca3af | |
-| `--tabler-gray-500` | #6b7280 | Mid-point |
-| `--tabler-gray-600` | #4b5563 | |
-| `--tabler-gray-700` | #374151 | |
-| `--tabler-gray-800` | #1f2937 | |
-| `--tabler-gray-900` | #111827 | |
-| `--tabler-gray-950` | #030712 | Darkest |
+| `--tabler-gray-50` | #f9fafb | Lightest — page background |
+| `--tabler-gray-100` | #f3f4f6 | Hover/secondary surfaces |
+| `--tabler-gray-200` | #e5e7eb | Default borders |
+| `--tabler-gray-300` | #d1d5db | Strong borders |
+| `--tabler-gray-400` | #9ca3af | Muted text |
+| `--tabler-gray-500` | #6b7280 | Secondary text |
+| `--tabler-gray-600` | #4b5563 | Dark mode strong border |
+| `--tabler-gray-700` | #374151 | Dark mode default border |
+| `--tabler-gray-800` | #1f2937 | Dark mode surfaces |
+| `--tabler-gray-900` | #111827 | Primary text, dark mode cards |
+| `--tabler-gray-950` | #030712 | Darkest — dark mode background |
 
 ### Typography
 
 | Layer 1 (Tabler Primitive) | Value | Notes |
 |---|---|---|
-| `--tabler-font-sans` | Inter, system-ui, -apple-system, sans-serif | Primary font stack |
-| `--tabler-font-monospace` | ui-monospace, SFMono-Regular, Menlo, monospace | Code font |
-| `--tabler-font-size-base` | 0.875rem (14px) | Body text - smaller than browser default |
-| `--tabler-font-size-75` | 0.65625rem | Extra small |
-| `--tabler-font-size-sm` | 0.765625rem | Small |
-| `--tabler-font-size-lg` | 0.984375rem | Large |
-| `--tabler-font-size-100` | 0.875rem | Same as base |
-| `--tabler-font-size-200` | 1.09375rem | |
-| `--tabler-font-size-300` | 1.53125rem | |
-| `--tabler-font-size-400` | 2.1875rem | |
-| `--tabler-font-size-500` | 3.0625rem | |
-| `--tabler-font-size-600` | 4.375rem | |
-| `--tabler-font-size-700` | 6.125rem | Largest |
+| `--tabler-font-sans` | 'Inter Var', Inter, -apple-system, sans-serif | Primary font stack |
+| `--tabler-font-monospace` | Monaco, Consolas, 'Liberation Mono', monospace | Code font |
+| `--tabler-font-size-base` | 0.875rem (14px) | Body text — smaller than browser default |
+| `--tabler-font-size-xs` | 0.75rem (12px) | Extra small |
+| `--tabler-font-size-sm` | 0.875rem (14px) | Small (same as base) |
+| `--tabler-font-size-md` | 1rem (16px) | Medium |
+| `--tabler-font-size-lg` | 1.25rem (20px) | Large |
+| `--tabler-font-size-xl` | 1.5rem (24px) | Extra large |
+| `--tabler-font-size-2xl` | 1.75rem (28px) | 2x large |
+| `--tabler-font-size-3xl` | 2rem (32px) | 3x large |
 | `--tabler-line-height-base` | 1.4285714286 | Body line-height |
-| `--tabler-line-height-sm` | 1.142857143 | Tight |
-| `--tabler-line-height-lg` | 1.428571429 | Loose |
+| `--tabler-line-height-sm` | 1.1428571429 | Tight (headings h1-h2) |
+| `--tabler-line-height-lg` | 1.7142857143 | Loose |
 | `--tabler-font-weight-light` | 300 | |
 | `--tabler-font-weight-normal` | 400 | |
 | `--tabler-font-weight-medium` | 500 | |
-| `--tabler-font-weight-semibold` | 600 | |
-| `--tabler-font-weight-bold` | 700 | |
+| `--tabler-font-weight-bold` | 600 | Headings |
+| `--tabler-font-weight-black` | 700 | |
 
 ### Typography - Headings
 
-| Variable | Font Size | Line Height | Notes |
-|---|---|---|---|
-| `--tabler-h1-font-size` | 2.1875rem | 1.142857143 | h1 |
-| `--tabler-h2-font-size` | 1.53125rem | 1.142857143 | h2 |
-| `--tabler-h3-font-size` | 1.09375rem | 1.428571429 | h3 |
-| `--tabler-h4-font-size` | 0.875rem | 1.428571429 | h4 |
-| `--tabler-h5-font-size` | 0.765625rem | 1.428571429 | h5 |
-| `--tabler-h6-font-size` | 0.65625rem | 1.428571429 | h6 |
+Sizes derived from `$font-size-base (0.875rem) * $multiplier`.
 
-All headings use `font-weight: 600` (semibold).
+| Element | Font Size | Line Height | Font Weight | Notes |
+|---|---|---|---|---|
+| h1 | 2.1875rem (35px) | 1.1428571429 | 600 | base * 2.5 |
+| h2 | 1.53125rem (24.5px) | 1.1428571429 | 600 | base * 1.75 |
+| h3 | 1.09375rem (17.5px) | 1.4285714286 | 600 | base * 1.25 |
+| h4 | 0.875rem (14px) | 1.4285714286 | 600 | base * 1 |
+| h5 | 0.765625rem (12.25px) | 1.4285714286 | 600 | base * 0.875 |
+| h6 | 0.65625rem (10.5px) | 1.4285714286 | 600 | base * 0.75 |
 
 ### Spacing
 
@@ -168,20 +169,20 @@ All headings use `font-weight: 600` (semibold).
 | `--tabler-spacer-3` | 1rem (16px) | spacing-4 | |
 | `--tabler-spacer-4` | 1.5rem (24px) | spacing-6 | |
 | `--tabler-spacer-5` | 2rem (32px) | spacing-8 | |
-| `--tabler-spacer-6` | 3rem (48px) | spacing-12 | |
-| `--tabler-spacer-7` | 4rem (64px) | spacing-16 | |
-| `--tabler-spacer-8` | 8rem (128px) | spacing-32 | |
+| `--tabler-spacer-6` | 2.5rem (40px) | spacing-10 | |
+| `--tabler-spacer-7` | 3rem (48px) | spacing-12 | |
+| `--tabler-spacer-8` | 4rem (64px) | spacing-16 | |
 
-**Note:** Tabler spacing doesn't map 1:1 to Tailwind spacing scale. These are Tabler-specific values.
+**Note:** Tabler spacing doesn't map 1:1 to Tailwind spacing scale.
 
 ### Border Radius
 
 | Layer 1 (Tabler Primitive) | Layer 3 (shadcn Alias) | Value | Tailwind Class |
 |---|---|---|---|
-| `--tabler-border-radius-sm` | - | 4px | rounded-sm |
+| `--tabler-border-radius-sm` | `--radius-sm` | 4px | rounded-sm |
 | `--tabler-border-radius` | `--radius` | 6px | rounded (default) |
-| `--tabler-border-radius-md` | - | 6px | rounded-md |
-| `--tabler-border-radius-lg` | - | 8px | rounded-lg |
+| `--tabler-border-radius-md` | `--radius-md` | 6px | rounded-md |
+| `--tabler-border-radius-lg` | `--radius-lg` | 8px | rounded-lg |
 | `--tabler-border-radius-pill` | - | 100rem | rounded-full |
 
 **Default radius:** shadcn components use `--radius` (6px) via `calc(var(--radius) - 2px)` pattern.
@@ -197,43 +198,37 @@ All headings use `font-weight: 600` (semibold).
 
 | Layer 1 (Tabler Primitive) | Value | Usage |
 |---|---|---|
-| `--tabler-shadow-sm` | 0 1px 2px rgba(0,0,0,0.05) | Subtle elevation |
-| `--tabler-shadow` | 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06) | Default shadow |
-| `--tabler-shadow-md` | 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06) | Medium elevation |
-| `--tabler-shadow-lg` | 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05) | High elevation |
-| `--tabler-shadow-xl` | 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04) | Very high elevation |
-| `--tabler-shadow-2xl` | 0 25px 50px rgba(0,0,0,0.25) | Maximum elevation |
-| `--tabler-shadow-border` | 0 0 0 1px rgba(0,0,0,0.05) | Border-like shadow |
-| `--tabler-shadow-input` | 0 1px 2px rgba(0,0,0,0.05) | Input fields |
-| `--tabler-shadow-card` | 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06) | Card elevation |
-| `--tabler-shadow-card-hover` | 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06) | Card hover state |
-| `--tabler-shadow-dropdown` | 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05) | Dropdowns, popovers |
+| `--tabler-shadow-sm` | 0 1px 3px 0 rgba(18,18,23,0.1), 0 1px 2px 0 rgba(18,18,23,0.06) | Subtle elevation |
+| `--tabler-shadow` | rgba(18,18,23,0.04) 0 2px 4px 0 | Default shadow |
+| `--tabler-shadow-md` | 0 4px 6px -1px rgba(18,18,23,0.1), 0 2px 4px -1px rgba(18,18,23,0.06) | Medium elevation |
+| `--tabler-shadow-lg` | 0 10px 15px -3px rgba(18,18,23,0.1), 0 4px 6px -2px rgba(18,18,23,0.05) | High elevation |
+| `--tabler-shadow-xl` | 0 20px 25px -5px rgba(18,18,23,0.1), 0 10px 10px -5px rgba(18,18,23,0.04) | Very high elevation |
+| `--tabler-shadow-2xl` | 0 25px 50px -12px rgba(18,18,23,0.25) | Maximum elevation |
+| `--tabler-shadow-border` | inset 0 0 0 1px rgba(4,32,69,0.1) | Border-like shadow |
+| `--tabler-shadow-input` | 0 1px 1px rgba(18,18,23,0.06) | Input fields |
+| `--tabler-shadow-card` | 0 0 4px rgba(18,18,23,0.04) | Card elevation |
 
 ### Chart Colors (Layer 3 only)
 
-shadcn provides chart color tokens mapped to Tabler extended colors.
-
 | shadcn Variable | Maps to | Value |
 |---|---|---|
-| `--chart-1` | `--tabler-blue-500` | #4299e1 |
-| `--chart-2` | `--tabler-green-500` | #2fb344 |
-| `--chart-3` | `--tabler-yellow-500` | #f59f00 |
-| `--chart-4` | `--tabler-purple-500` | #a55eea |
-| `--chart-5` | `--tabler-orange-500` | #f76707 |
+| `--chart-1` | `--tabler-blue` | #066fd1 |
+| `--chart-2` | `--tabler-green` | #2fb344 |
+| `--chart-3` | `--tabler-orange` | #f76707 |
+| `--chart-4` | `--tabler-purple` | #ae3ec9 |
+| `--chart-5` | `--tabler-pink` | #d6336c |
 
 ### Sidebar Colors (Layer 3 only)
 
-shadcn sidebar components use dedicated tokens.
-
-| shadcn Variable | Maps to | Value (Light) | Value (Dark) |
+| shadcn Variable | Maps to (Layer 2) | Value (Light) | Value (Dark) |
 |---|---|---|---|
-| `--sidebar-background` | `--surface-card` | #ffffff | #111827 (dark) |
-| `--sidebar-foreground` | `--text-primary` | #1f2937 | #f3f4f6 (dark) |
+| `--sidebar` | `--surface-card` | #ffffff | #111827 |
+| `--sidebar-foreground` | `--text-primary` | #111827 | #e5e7eb |
 | `--sidebar-primary` | `--interactive-primary` | #066fd1 | #066fd1 |
 | `--sidebar-primary-foreground` | `--text-on-primary` | #ffffff | #ffffff |
-| `--sidebar-accent` | `--surface-hover` | #e5e7eb | #374151 (dark) |
-| `--sidebar-accent-foreground` | `--text-primary` | #1f2937 | #f3f4f6 (dark) |
-| `--sidebar-border` | `--border-default` | #d1d5db | #374151 (dark) |
+| `--sidebar-accent` | `--surface-hover` | #f3f4f6 | #1f2937 |
+| `--sidebar-accent-foreground` | `--text-primary` | #111827 | #e5e7eb |
+| `--sidebar-border` | `--border-default` | #e5e7eb | #374151 |
 | `--sidebar-ring` | `--interactive-primary` | #066fd1 | #066fd1 |
 
 ## Dark Mode Behavior
@@ -245,19 +240,19 @@ Dark mode uses explicit overrides in the `.dark` selector (not algorithmic color
 **Surfaces:**
 - `--surface-page`: #f9fafb → #030712
 - `--surface-card`: #ffffff → #111827
-- `--surface-input`: #f3f4f6 → #1f2937
-- `--surface-hover`: #e5e7eb → #374151
+- `--surface-input`: #ffffff → #1f2937
+- `--surface-hover`: #f3f4f6 → #1f2937
 - `--surface-elevated`: #ffffff → #111827
-- `--surface-secondary`: #e5e7eb → #374151
+- `--surface-secondary`: #f3f4f6 → #1f2937
 
 **Text:**
-- `--text-primary`: #1f2937 → #f3f4f6
-- `--text-secondary`: #4b5563 → #9ca3af
+- `--text-primary`: #111827 → #e5e7eb
+- `--text-secondary`: #6b7280 → #9ca3af
 
 **Borders:**
-- `--border-default`: #d1d5db → #374151
-- `--border-subtle`: #e5e7eb → #1f2937
-- `--border-strong`: #9ca3af → #4b5563
+- `--border-default`: #e5e7eb → #374151
+- `--border-subtle`: #f3f4f6 → #1f2937
+- `--border-strong`: #d1d5db → #4b5563
 
 ### Variables that stay the same
 
@@ -265,7 +260,7 @@ Dark mode uses explicit overrides in the `.dark` selector (not algorithmic color
 - `--interactive-primary`: #066fd1
 - `--interactive-success`: #2fb344
 - `--interactive-danger`: #d63939
-- `--interactive-warning`: #f76707
+- `--interactive-warning`: #f59f00
 - `--interactive-info`: #4299e1
 
 **Text on colored backgrounds** (always readable):
@@ -318,8 +313,8 @@ import { Button } from '@/components/ui/button';
 function SpecialElement() {
   return (
     <div style={{
-      backgroundColor: 'var(--tabler-blue-100)', // Light blue background
-      color: 'var(--tabler-blue-900)', // Dark blue text
+      backgroundColor: 'var(--tabler-azure)',
+      color: 'var(--tabler-white)',
     }}>
       Special content
     </div>

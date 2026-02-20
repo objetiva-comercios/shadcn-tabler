@@ -31,6 +31,12 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { activityFeed } from "@/lib/mock-data/activity";
 import { monthlyRevenue } from "@/lib/mock-data/revenue";
 
+// Sparkline data derived from mock data
+const revenueSparkline = monthlyRevenue.map((d) => d.revenue);
+const usersSparkline = monthlyRevenue.map((d) => d.users);
+const subsSparkline = monthlyRevenue.map((d) => d.subscriptions);
+const ticketSparkline = [45, 38, 42, 35, 30, 28, 32, 26, 24, 23, 20, 23];
+
 const breadcrumbs = [{ label: "Dashboard", href: "/overview" }, { label: "Overview" }];
 
 export default function OverviewPage() {
@@ -44,7 +50,7 @@ export default function OverviewPage() {
 
       {alertVisible && (
         <div className="relative">
-          <Alert>
+          <Alert variant="info">
             <AlertTitle>Your trial expires in 5 days</AlertTitle>
             <AlertDescription>
               Upgrade to Pro to keep access to all features and analytics.
@@ -62,73 +68,86 @@ export default function OverviewPage() {
         </div>
       )}
 
-      {/* Stat cards — mixed-size grid */}
-      <div className="grid grid-cols-12 gap-4">
-        {/* Row 1: 2 large cards */}
-        <div className="col-span-6">
+      {/* Stat cards — mixed-size grid matching Tabler dashboard */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        {/* Row 1: 2 large cards with sparklines */}
+        <div className="lg:col-span-6">
           <StatCard
             title="Monthly Revenue"
             value="$48,291"
-            trend="+12.5% from last month"
+            trendValue="+12.5%"
             trendUp={true}
             icon={DollarSign}
+            description="3,842 users contributing to revenue"
+            sparklineData={revenueSparkline}
+            sparklineType="area"
           />
         </div>
-        <div className="col-span-6">
+        <div className="lg:col-span-6">
           <StatCard
             title="Active Users"
             value="3,842"
-            trend="+8.1% from last month"
+            trendValue="+8.1%"
             trendUp={true}
             icon={Users}
+            description="24,635 users increased from last month"
+            sparklineData={usersSparkline}
+            sparklineType="area"
           />
         </div>
 
-        {/* Row 2: 4 compact cards */}
-        <div className="col-span-3">
+        {/* Row 2: 4 compact cards with mini visualizations */}
+        <div className="lg:col-span-3">
           <StatCard
             title="Subscriptions"
             value="1,294"
-            trend="+2.3%"
+            trendValue="+2.3%"
             trendUp={true}
             icon={CreditCard}
             compact
+            progressValue={72}
           />
         </div>
-        <div className="col-span-3">
+        <div className="lg:col-span-3">
           <StatCard
             title="Churn Rate"
             value="2.4%"
-            trend="-0.3%"
+            trendValue="-0.3%"
             trendUp={true}
             icon={TrendingDown}
             compact
+            sparklineData={[3.2, 3.0, 2.8, 2.9, 2.7, 2.6, 2.5, 2.4]}
+            sparklineType="area"
           />
         </div>
-        <div className="col-span-3">
+        <div className="lg:col-span-3">
           <StatCard
             title="Avg. Revenue/User"
             value="$37.35"
-            trend="+4.1%"
+            trendValue="+4.1%"
             trendUp={true}
             icon={BarChart3}
             compact
+            sparklineData={subsSparkline}
+            sparklineType="bar"
           />
         </div>
-        <div className="col-span-3">
+        <div className="lg:col-span-3">
           <StatCard
             title="Support Tickets"
             value="23"
-            trend="-5 this week"
+            trendValue="-5"
             trendUp={true}
             icon={MessageSquare}
             compact
+            sparklineData={ticketSparkline}
+            sparklineType="bar"
           />
         </div>
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Revenue Area Chart */}
         <Card>
           <CardHeader>

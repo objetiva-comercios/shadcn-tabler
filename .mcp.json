@@ -1,26 +1,22 @@
 {
   "mcpServers": {
     "shadcn": {
-      "command": "cmd",
-      "args": ["/c", "npx", "shadcn@latest", "mcp"]
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
     },
     "context7": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@upstash/context7-mcp@latest"]
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
     },
     "tailwindcss": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "tailwindcss-mcp-server"]
-    },
-    "chrome-devtools": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@anthropic/chrome-devtools-mcp@latest"]
+      "command": "npx",
+      "args": ["-y", "tailwindcss-mcp-server"]
     },
     "shadcn-tabler-mcp": {
       "command": "node",
-      "args": ["C:/Users/luish/proyectos/objetiva/temporal/mcp-server/dist/index.js"],
+      "args": ["/home/sanchez/proyectos/shadcn-tabler/mcp-server/dist/index.js"],
       "env": {
-        "NEXT_PROJECT_DIR": "C:/Users/luish/proyectos/objetiva/temporal/shadcn-tabler-skill"
+        "SHADCN_TABLER_DIR": "/home/sanchez/proyectos/shadcn-tabler"
       }
     }
   }
